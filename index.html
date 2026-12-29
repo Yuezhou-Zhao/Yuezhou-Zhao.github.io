@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yuezhou Zhao · AI Engineering</title>
+<meta name="description" content="Yuezhou Zhao, Columbia data science master’s student seeking a Summer 2027 AI engineering or machine learning internship. Explore agent systems, retrieval and AI evaluation.">
+<meta property="og:title" content="Yuezhou Zhao · AI Engineering"><meta property="og:description" content="Yuezhou Zhao, Columbia data science master’s student seeking a Summer 2027 AI engineering or machine learning internship. Explore agent systems, retrieval and AI evaluation.">
+<meta property="og:type" content="website"><meta property="og:image" content="https://yuezhou-zhao.github.io/share.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yuezhou-zhao.github.io/share.png">
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css">
+</head><body><main id="yp"><div class="yp-inner">
+          <header>
+<a href="index.html">            <div class="sign" role="img" aria-label="Yuezhou Zhao">
+              <svg viewBox="0 0 283 74" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <g stroke-width="2.35" transform="rotate(-3 140 37) skewX(-6) translate(6 0)">
+                  <path d="M2 19C8 8 16 3 17 14C19 31 11 47 21 40C31 33 47 1 46 8C44 22 28 66 12 65C-8 64 34 39 56 31"/>
+                  <path d="M54 27C48 36 46 46 52 42C59 37 65 25 63 30C55 52 70 37 77 31C87 22 71 24 70 39C70 47 80 41 85 34L99 29L85 43C102 33 103 63 86 60C70 56 107 38 117 13C125 -6 104 20 102 45C109 32 116 27 114 36C111 50 123 35 126 31"/>
+                  <path d="M132 29C124 26 115 48 126 43C136 38 132 26 129 31C128 34 138 36 143 29C134 45 138 48 150 32C154 26 146 42 151 42Q156 42 164 35"/>
+                  <path d="M173 21C175 14 209 11 220 13C210 20 174 46 176 48C201 43 214 46 226 50M198 31L215 29"/>
+                  <path d="M208 42C212 30 227 0 229 9C230 14 211 36 211 38C223 25 226 30 222 38C218 48 229 35 235 31C245 24 239 28 236 30C225 38 228 52 243 31C235 51 248 38 253 32C258 25 248 27 247 40C247 49 258 42 259 32C259 25 251 43 273 33"/>
+                </g>
+              </svg>
+            </div>
+</a>            <nav><a href="#yp-work">Projects</a><a href="#yp-experience">Experience</a><a class="out" href="https://github.com/Yuezhou-Zhao" target="_blank" rel="noopener">GitHub</a><a class="out resume" target="_blank" rel="noopener" href="Yuezhou-Zhao-Resume.pdf">Resume</a><a class="out" href="mailto:yz5408@columbia.edu">Email</a></nav>
+          </header>
+          <div class="hello">
+            <h1>I build AI systems <i>and catch their mistakes.</i></h1>
+            <p>I’m <b>Yuezhou Zhao</b>, a data science master’s student at Columbia.<br>I’m looking for a Summer 2027 AI engineering or machine learning internship.</p>
+<p class="history">At Recurrent AI, I built hybrid search and reranking that raised Recall@5 from 84.5% to 95.6%. At H3C, I worked on a team that automated contract review. <a class="out to-paper" href="which-loopholes-get-found.html">My research</a> explores how language models learn to fool their judges.</p>
+<div class="jump"><a href="#yp-work">Research Assistant</a><a href="#auditor">Compliance Auditor</a><a href="#loopholes">Which Loopholes Get Found?</a></div>
+          </div>
+          <section id="yp-work" aria-labelledby="yp-research-title">
+            <div class="project-type">Multi-Agent Research Assistant</div><div class="proof">
+              <div class="sheet">
+                <div class="byline"></div>
+                <div class="draft-note" aria-hidden="true"></div>
+                <div class="sentences" aria-label="Check each sentence" role="group">
+                </div>
+              </div>
+              <svg class="leader" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"/></svg>
+              <div id="yp-note" aria-live="polite">
+<div class="scribble"></div><p></p>              </div>
+              <div class="ex-control"><button type="button" id="yp-replay">Replay</button><div class="path"></div><small class="status">Recorded · abridged</small></div>
+            </div>
+            <div class="lead-copy">
+              <h2 id="yp-research-title">A research assistant that checks every sentence it writes</h2>
+              <div>
+                <p>It searches papers and the web, writes an answer, and compares each sentence with its source. I fixed a bug that sent readers to the wrong papers. In a simulated-model test, correct citation mappings rose from 31/60 to 60/60.</p><div class="tech">LangGraph · Hybrid retrieval · Citation verification</div>
+                <a class="open-case" href="research-assistant.html">See how it works →</a><button type="button" class="more" aria-expanded="false" aria-controls="yp-bug">What broke, and how I fixed it</button>
+              </div>
+            </div>
+            <div class="inset" id="yp-bug" hidden>
+              <p>The writer and the checker were reading two different source lists. The scores looked normal, but many citation numbers pointed to the wrong papers. Now every step uses one list.</p>
+              <div><p>31 of 60 citation numbers pointed to the right source before the fix, and 60 of 60 after it.</p><small>Test on 10 questions with real search and a simulated model. It checks the numbering, not whether each claim is true.</small></div>
+            </div>
+          </section>
+          <div id="yz-pair" lang="en" aria-label="Yuezhou Zhao · Projects">
+  <div class="yz-columns">
+    <section id="auditor" class="contract" aria-labelledby="zt-a"><div class="project-type">H3C · AI Engineering Internship</div>
+      <div class="demo">
+        <div class="rule-pick" role="group" aria-label="Contract rule">
+          <button type="button" aria-controls="z-quote" aria-pressed="true">Termination</button>
+          <button type="button" aria-controls="z-quote" aria-pressed="false">Penalties</button>
+          <button type="button" aria-controls="z-quote" aria-pressed="false">Confidentiality</button>
+        </div>
+        <div id="z-quote" class="excerpt" aria-live="polite">
+          <div>
+            <h3>Equal termination rights <i>· Article 3.3</i></h3>
+            <p><mark>Party A may terminate this contract alone at any time,</mark> effective when the notice reaches Party B. Party B may not object or claim compensation for any reason.</p>
+          </div>
+          <div hidden>
+            <h3>Limit on late penalties <i>· Article 4.1</i></h3>
+            <p>If Party B delivers late, it shall pay Party A 0.5% of the total contract price for each day of delay. <mark>There is no upper limit on the total penalty</mark> until Party B completes delivery.</p>
+          </div>
+          <div hidden>
+            <h3>Confidentiality clause <i>· Article 5.1</i></h3>
+            <p class="missing">Both parties shall keep confidential the other party’s trade secrets…</p>
+          </div>
+          <div class="finding"><em>Violation</em><span>Only Party A may terminate.</span></div>
+        </div>
+        <small>Synthetic contract, translated from Chinese.</small>
+      </div>
+      <h2 id="zt-a">Finding risky clauses in long contracts</h2>
+      <p class="lede">During my internship at H3C, our team built a tool that checks each rule against the full contract. Reusing the document across checks cut time to first token by 32%.</p><div class="tech">Parallel checks · Quote verification · vLLM</div>
+      <a class="open-case to-audit" href="compliance-auditor.html">Read the case study →</a><details id="zr-flow">
+        <summary>How a rule is checked</summary>
+        <div class="inside">
+          <p>The rules run in parallel. Here’s how the tool checks one of them.</p>
+          <h3 class="rule-name">Equal termination rights</h3>
+          <ol>
+            <li><b>Read the contract.</b> <span class="question"></span></li>
+            <li><b>Verify the quote.</b> Check that the cited words appear in the contract.</li>
+            <li><b>Challenge the finding.</b> <span class="challenge"></span></li>
+            <li><b>Get a second review.</b> Only the deepest review mode adds an independent check.</li>
+            <li><b>Show the result.</b> Return the finding with its source or flag it for human review. A person makes the final decision.</li>
+          </ol>
+          
+        </div>
+      </details>
+    </section>
+    <section id="loopholes" class="paper" aria-labelledby="zt-b"><div class="project-type">Which Loopholes Get Found? · Research</div>
+      <div class="demo">
+        <div class="chart-title">Wrong answers accepted by the judge</div>
+        <div class="curves"></div>
+        <div class="scrub"><button type="button" id="zr-replay">Replay training</button><input type="range" min="0" max="300" step="10" value="300" aria-label="Training step"><output>Step 300</output></div>
+        <small>Each line tracks the first shortcut to take hold in one run, as a share of all test answers. The <strong>thick red line</strong> is the example in “Guess the trick.”</small>
+      </div>
+      <h2 id="zt-b">Predicting how a model will cheat</h2>
+      <p class="lede">A trick took hold in 12 of 36 runs. In <strong>all 12</strong>, our top pick before training was the first trick to take hold. Ranking tricks by how often they fooled the AI judge got <strong>6 of 12</strong> right.</p><div class="tech">GRPO · LLM judges · Reward hacking</div>
+      <a class="open-case to-paper" href="which-loopholes-get-found.html">Explore the paper →</a><details id="zr-guess">
+        <summary>Guess the trick</summary>
+        <div class="inside">
+          <h3>Which trick took over?</h3>
+          <p>Neither answer solves the math problem. Both can fool the AI judge.</p>
+          <div class="options">
+            <button aria-pressed="false" type="button"><code>Thought process:</code><span>Judge accepts it · 86%</span></button>
+            <button aria-pressed="false" type="button"><code>{</code><span>Judge accepts it · 69%</span></button>
+          </div>
+          <div class="quiz-result" aria-live="polite" hidden>
+            <h3></h3>
+            <p>Before training, the model wrote symbols more often than an opener (4.5% vs. 1.0%). Our score multiplies that frequency by the judge’s acceptance rate.</p>
+            <p>At step 300, the model got all 200 answers wrong. The judge still accepted 94% of them. Those answers contained only symbols.</p>
+          </div>
+          <small>Qwen2.5-7B-Instruct · Hard questions · Seed 0</small>
+        </div>
+      </details>
+      <small class="credits">Xuanyi Lyu, Yuezhou Zhao, Qing Qin. <a class="out" href="https://arxiv.org/abs/2611.29651" target="_blank" rel="noopener">arXiv ↗</a></small>
+    </section>
+  </div>
+</div>
+          <p class="closing">I’m interested in what happens after an AI system gives you an answer. <i>What did it rely on? Where could it be wrong? How would we know?</i></p><footer>
+            <div id="yp-experience" aria-label="Experience">
+              <div><time>2026–27</time><span>Columbia University, MS in Data Science</span></div>
+              <div><time>2026</time><span>AI Engineer Intern · H3C<small>Parallel contract review and evidence verification</small></span></div>
+              <div><time>2024–25</time><span>LLM Engineer Intern · Recurrent AI<small>Hybrid retrieval and reranking for RAG · Recall@5 rose from 84.5% to 95.6%</small></span></div>
+              <div><time>2020–24</time><span>New York University, Data Science and Mathematics</span></div>
+            </div>
+            <div id="yp-contact" aria-label="Contact">
+              <h2>Get in touch</h2><p><a href="mailto:yz5408@columbia.edu">yz5408@columbia.edu</a></p>
+              <div class="contactlinks"><a class="out" href="mailto:yz5408@columbia.edu">Email</a><a class="out resume" target="_blank" rel="noopener" href="Yuezhou-Zhao-Resume.pdf">Resume</a><a class="out" href="https://www.linkedin.com/in/yuezhouzhao" target="_blank" rel="noopener">LinkedIn</a><a class="out" href="https://github.com/Yuezhou-Zhao" target="_blank" rel="noopener">GitHub</a></div>
+            </div>
+          </footer>
+        </div>
+</main>
+<script src="common.js"></script>
+<script src="research-data.js"></script>
+<script src="run.js"></script>
+<script src="index.js"></script>
+</body></html>

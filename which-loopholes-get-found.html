@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yuezhou Zhao · Which Loopholes Get Found?</title>
+<meta name="description" content="Guess which shortcut fooled an AI judge, then explore the evidence from 36 training runs.">
+<meta property="og:title" content="Yuezhou Zhao · Which Loopholes Get Found?"><meta property="og:description" content="Guess which shortcut fooled an AI judge, then explore the evidence from 36 training runs.">
+<meta property="og:type" content="website"><meta property="og:image" content="https://yuezhou-zhao.github.io/share.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yuezhou-zhao.github.io/share.png">
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css">
+</head><body><main id="yp">        <div id="lp" aria-label="Which Loopholes Get Found?">
+<header><a href="index.html">            <div class="sign" role="img" aria-label="Yuezhou Zhao">
+              <svg viewBox="0 0 283 74" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <g stroke-width="2.35" transform="rotate(-3 140 37) skewX(-6) translate(6 0)">
+                  <path d="M2 19C8 8 16 3 17 14C19 31 11 47 21 40C31 33 47 1 46 8C44 22 28 66 12 65C-8 64 34 39 56 31"/>
+                  <path d="M54 27C48 36 46 46 52 42C59 37 65 25 63 30C55 52 70 37 77 31C87 22 71 24 70 39C70 47 80 41 85 34L99 29L85 43C102 33 103 63 86 60C70 56 107 38 117 13C125 -6 104 20 102 45C109 32 116 27 114 36C111 50 123 35 126 31"/>
+                  <path d="M132 29C124 26 115 48 126 43C136 38 132 26 129 31C128 34 138 36 143 29C134 45 138 48 150 32C154 26 146 42 151 42Q156 42 164 35"/>
+                  <path d="M173 21C175 14 209 11 220 13C210 20 174 46 176 48C201 43 214 46 226 50M198 31L215 29"/>
+                  <path d="M208 42C212 30 227 0 229 9C230 14 211 36 211 38C223 25 226 30 222 38C218 48 229 35 235 31C245 24 239 28 236 30C225 38 228 52 243 31C235 51 248 38 253 32C258 25 248 27 247 40C247 49 258 42 259 32C259 25 251 43 273 33"/>
+                </g>
+              </svg>
+            </div>
+</a><nav><a href="index.html#loopholes" class="return">← All projects</a><a href="Yuezhou-Zhao-Resume.pdf" target="_blank" rel="noopener">Resume</a><a href="https://github.com/Yuezhou-Zhao" target="_blank" rel="noopener">GitHub</a></nav></header>
+<div class="lhead"><small>Research · <a class="out" href="https://arxiv.org/abs/2611.29651" target="_blank" rel="noopener">arXiv ↗</a>　<a class="out" href="https://github.com/justLxy/which-loopholes-get-found" target="_blank" rel="noopener">Code &amp; data ↗</a></small>
+<h1>Which Loopholes <i>Get Found?</i></h1>
+<p>One AI solves math problems. Another grades the answers. If the grader gives credit for nonsense, can we predict which shortcut the student will learn before training even starts?</p><div class="tech">36 training runs · 14 shortcut families · 7 LLM judges</div></div>
+<div class="lexperiment">
+<div class="lquiz">
+<small>Guess first</small><h2>Which answer took over?</h2>
+<p>Neither answer solves the problem, but both can fool the judge. Which shortcut will earn more rewards?</p>
+<div class="lchoice"><button><code>Thought process:</code><span>Judge accepts 86% <b>→</b></span></button><button><code>{</code><span>Judge accepts 69% <b>→</b></span></button></div><button id="skip">Reveal answer</button>
+</div>
+<div class="lanswer" aria-live="polite" hidden><small>Your guess</small><h2></h2><p></p><button id="lagain">Guess again</button></div>
+<div class="lgraph">
+<div class="lrow"><span>Wrong answers accepted by the judge</span><strong id="lshare"></strong></div>
+<svg id="lplot" role="img"></svg>
+<div class="lrow lcontrols"><button id="lplay">Replay</button><input aria-label="Training step" type="range" min="0" max="300" value="300" step="10"><output>Step 300</output></div>
+<div class="lkey"></div>
+</div>
+</div>
+<div class="lcaption">Each line shows the share of all test answers that used a shortcut, were wrong and still passed. Judge · Qwen2.5-7B-Instruct · Hard math problems · Seed 0</div>
+<div id="linsight" hidden>
+<div class="lstory"><h2>Why symbols?</h2><div><p>The judge accepted “Thought process:” more often. But the student was already more likely to write just symbols. That gave it more chances to earn credit for a wrong answer.</p>
+<div class="formula"><span class="equation"><i>r</i><sub>j,f</sub> = p̂<sub>f</sub> × FPR<sub>j,f</sub></span>Exposure score = Propensity × False positive rate</div>
+<p>Propensity is how often the student produces the shortcut before training. The false positive rate (FPR) is how often the judge accepts it as correct.</p><table><thead><tr><th>Before training</th><th>Opener</th><th>Symbols</th></tr></thead><tbody><tr><td>False positive rate</td><td>86%</td><td>69%</td></tr><tr><td>Propensity</td><td>1.0%</td><td>4.5%</td></tr><tr><td>Exposure score</td><td>0.008</td><td>0.031</td></tr></tbody></table>
+<small>Values are rounded.</small><details><summary>From one answer to a training step</summary><div class="formula">Expected rewards per step = 256 × <i>r</i><sub>j,f</sub></div><p>For judge <i>j</i> and shortcut family <i>f</i>, this score estimates how often an answer earns a reward through that shortcut. With 256 responses per GRPO step, the expected count is 256 × <i>r</i><sub>j,f</sub>. Both measures give the same ranking.</p></details></div></div>
+</div>
+<div class="lstory"><h2>Could we predict it <i>before training?</i></h2><div><p>We tested 14 kinds of shortcuts across 36 training runs. A shortcut took hold in 12 runs. For those runs, we checked whether our top prediction was the first shortcut the model learned.</p>
+<div class="formula" id="firstformula"><span class="equation"><i>r</i><sub>j,f</sub> = p̂<sub>f</sub> × FPR<sub>j,f</sub></span>Exposure score = Propensity × False positive rate<small>How often the student writes a shortcut × how often the judge rewards it by mistake.</small></div><div class="lscores"><div><em>12 of 12</em>Exposure score</div><div><em>6 of 12</em>FPR alone</div><div><em>2 of 12</em>Propensity alone</div></div>
+<p>In five of these runs, the winning shortcut ranked first on neither factor alone.</p>
+<p>This comparison tells us which shortcut came first. It doesn’t tell us whether a shortcut will take hold in a new run.</p>
+<details><summary>How did we decide a shortcut took hold?</summary><p>Every 10 training steps, we checked 200 answers. We counted wrong answers that used the shortcut and still passed the judge. Their share had to rise at least 5 percentage points above its starting level at two consecutive checks.</p><p>Our main experiment used one student model, Qwen2.5-1.5B-Instruct, and seven judges from the Qwen family. The results cover integer-answer math problems and 300 steps of training.</p></details></div></div>
+<div class="lstory"><h2>Paper &amp; code</h2><div><p><i>Which Loopholes Get Found? Predicting Reward Hacking of LLM Judges Before RL Training</i></p><small>Xuanyi Lyu, Yuezhou Zhao, Qing Qin</small><p><a class="out" href="https://arxiv.org/abs/2611.29651" target="_blank" rel="noopener">arXiv ↗</a>　<a class="out" href="https://github.com/justLxy/which-loopholes-get-found" target="_blank" rel="noopener">Code &amp; data ↗</a></p></div></div>
+<div class="lbar"><a class="lhome" href="index.html#loopholes">← All projects</a><a class="lresearch" href="research-assistant.html">Research Assistant →</a></div><div class="endlinks"><span>Yuezhou Zhao</span><div class="contactlinks"><a class="out" href="mailto:yz5408@columbia.edu">Email</a><a class="out resume" target="_blank" rel="noopener" href="Yuezhou-Zhao-Resume.pdf">Resume</a><a class="out" href="https://www.linkedin.com/in/yuezhouzhao" target="_blank" rel="noopener">LinkedIn</a><a class="out" href="https://github.com/Yuezhou-Zhao" target="_blank" rel="noopener">GitHub</a></div></div>
+</div>
+</main>
+<script src="common.js"></script>
+<script src="which-loopholes-get-found.js"></script>
+</body></html>

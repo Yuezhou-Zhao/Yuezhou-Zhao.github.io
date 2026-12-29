@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yuezhou Zhao · Compliance Auditor</title>
+<meta name="description" content="An H3C internship case study on checking long contracts in parallel and tracing findings to the original clauses.">
+<meta property="og:title" content="Yuezhou Zhao · Compliance Auditor"><meta property="og:description" content="An H3C internship case study on checking long contracts in parallel and tracing findings to the original clauses.">
+<meta property="og:type" content="website"><meta property="og:image" content="https://yuezhou-zhao.github.io/share.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yuezhou-zhao.github.io/share.png">
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css">
+</head><body><main id="yp"><div id="ca" aria-label="Compliance Auditor">
+ <header><a href="index.html">            <div class="sign" role="img" aria-label="Yuezhou Zhao">
+              <svg viewBox="0 0 283 74" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <g stroke-width="2.35" transform="rotate(-3 140 37) skewX(-6) translate(6 0)">
+                  <path d="M2 19C8 8 16 3 17 14C19 31 11 47 21 40C31 33 47 1 46 8C44 22 28 66 12 65C-8 64 34 39 56 31"/>
+                  <path d="M54 27C48 36 46 46 52 42C59 37 65 25 63 30C55 52 70 37 77 31C87 22 71 24 70 39C70 47 80 41 85 34L99 29L85 43C102 33 103 63 86 60C70 56 107 38 117 13C125 -6 104 20 102 45C109 32 116 27 114 36C111 50 123 35 126 31"/>
+                  <path d="M132 29C124 26 115 48 126 43C136 38 132 26 129 31C128 34 138 36 143 29C134 45 138 48 150 32C154 26 146 42 151 42Q156 42 164 35"/>
+                  <path d="M173 21C175 14 209 11 220 13C210 20 174 46 176 48C201 43 214 46 226 50M198 31L215 29"/>
+                  <path d="M208 42C212 30 227 0 229 9C230 14 211 36 211 38C223 25 226 30 222 38C218 48 229 35 235 31C245 24 239 28 236 30C225 38 228 52 243 31C235 51 248 38 253 32C258 25 248 27 247 40C247 49 258 42 259 32C259 25 251 43 273 33"/>
+                </g>
+              </svg>
+            </div>
+</a><nav><a href="index.html#auditor" class="return">← All projects</a><a href="Yuezhou-Zhao-Resume.pdf" target="_blank" rel="noopener">Resume</a><a href="https://github.com/Yuezhou-Zhao" target="_blank" rel="noopener">GitHub</a></nav></header>
+ <div class="chead">
+  <div class="ccap">Compliance Auditor · H3C · AI Engineering Internship · February to August 2026　<a class="out" href="https://github.com/Yuezhou-Zhao/document-compliance-auditor" target="_blank" rel="noopener">Technical case study ↗</a></div>
+  <h1>Finding risky clauses <i>in long contracts</i></h1>
+  <p>Reviewers have to find a few risky clauses in contracts that can run over 100 pages. Our team built a tool that checks each rule against the full document and shows the quoted passage for each finding.</p>
+ </div>
+ <div class="clab">
+  <div class="ctools"><h2>Follow a rule</h2><button id="cplay">Replay review</button></div>
+  <div class="csteps" role="group" aria-label="Audit workflow"><button>Document</button><button>Rules</button><button>Review</button><button>Report</button></div>
+  <div class="cbody">
+   <div class="cpage" hidden>
+    <div class="csheet"><div class="ccap">test_contract.txt · 2 pages</div><h3>Chapter 3　Rights and duties</h3><p>Article 3.1　Duties of Party A</p><p>Article 3.2　Duties of Party B</p><p>Article 3.3　Party A may terminate this contract alone at any time…</p></div>
+    <div class="cexplain"><h3>Start with the contract</h3><p>The tool accepts PDF, Word, TXT and Markdown files. This preview uses a saved example.</p><button data-do="1">Choose rules →</button></div>
+   </div>
+   <div class="cpage" hidden>
+    <div class="csheet"><h3>Default contract rules</h3><p>Use the default set or bring an Excel or JSON rule sheet. Pick one of three example rules to follow.</p><div class="crules"></div></div>
+    <div class="cexplain"><h3>Review depth</h3><div class="cmodes"><button>Standard</button><button>Strict</button><button>Max</button></div><p class="cdepth"></p><button data-do="2">Start review →</button></div>
+   </div>
+   <div class="cpage" hidden>
+    <div class="csheet"><div class="ccap">Parallel checks</div><div class="cprogress"></div></div>
+    <div class="cexplain"><h3 class="cphase"></h3><p class="cwhy"></p><button data-do="3">View report →</button></div>
+   </div>
+   <div class="cpage">
+    <div class="csheet ccontract"><div class="ccap">test_contract.txt · Excerpts</div><div class="cclauses"></div></div>
+    <div class="cfindings" role="group" aria-label="Rule findings"></div>
+   </div>
+  </div>
+  <div class="cmeta"><small>Three saved findings · Synthetic contract translated from Chinese.</small><small class="chint" aria-live="polite"></small></div>
+ </div>
+ <div class="cstory"><h2>Reviewing long documents</h2><div><p>Each rule needs the same document. Our team put that text at the start of every prompt so vLLM could reuse its cached computation. Time to first token fell <b>32%</b>, from 4.60 to 3.13 seconds.</p><p>We tested 37 rules at three review depths on two tender documents. All <b>222 checks</b> finished without execution errors. A full audit took <span class="together">3.6–9.1 minutes</span>.</p><small>These figures measure speed and completion. They don’t measure decision accuracy.</small></div></div><div class="cstory">
+   <h2>What happens behind a finding?</h2>
+   <div><p>Rules run in parallel. The system checks quotes against the contract and sends findings it can’t locate to a human reviewer. Follow one rule below.</p>
+   <div class="cflow" role="group" aria-label="Review steps"></div><div class="cflowtext" aria-live="polite"></div>
+   <p class="chuman">A reviewer makes the final decision. The tool can flag a case for human review if it cannot reach a clear conclusion.</p><details class="decisions"><summary>Why we designed it this way</summary>
+<p>Separate tasks make independent rules easy to run in parallel, at the cost of more model calls. We bounded concurrency with asyncio.</p>
+<p>Putting the document first lets us reuse the prefix, provided the full document fits in the context window.</p>
+<p>Code can locate a quote without a model call. A matching passage can still fail to support the finding, so a human reviews disputed violations.</p></details></div>
+ </div>
+ <div class="cstory cproduct"><h2>Inside the original tool</h2><div><p>The setup screen lets reviewers choose the rules and review depth. The report keeps the contract beside the findings so reviewers can check each quote in context.</p>
+ <div class="cswitch"><button>Review setup</button><button>Audit report</button></div></div>
+ <div class="cshots"><button class="czoom" aria-label="Enlarge product screenshot"><img src="setup.jpg" alt="Product setup with file, rule set, review depth and parallel tasks" hidden><img src="review.jpg" alt="Product report with Article 3.3 highlighted beside the review findings"></button>
+ <small>Synthetic contract, translated from Chinese. Rerun with a public model after the internship.</small></div>
+ </div>
+ 
+<div class="cstory"><h2>Finding planted violations</h2>
+ <div><p>We tested the tool on eight synthetic contracts with 26 planted violations. It caught <b>25 of 26</b>, counting cases it sent to a human reviewer.</p><small>A script checked that each violation was planted correctly.</small></div></div>
+ <section id="follow-up" class="cstory"><h2>Follow-up: Contract Rule Checker</h2><div><p>After the internship, I built a new checker with public data and no company code. It tests an NDA against 17 rules and quotes the contract behind each finding.</p><p>On 80 unseen contracts, accuracy rose from <b>83.7% to 89.0%</b> compared with the first step of the earlier tool. With the same model, each contract cost about <b>one fifth</b> as much.</p><p><a class="out" href="https://github.com/Yuezhou-Zhao/contract-rule-checker" target="_blank" rel="noopener">Code and experiments ↗</a></p></div></section><div class="cfoot"><a class="back-c" href="index.html#auditor">← All projects</a><a class="to-paper" href="which-loopholes-get-found.html">Which Loopholes Get Found? →</a></div>
+ <div class="endlinks"><span>Yuezhou Zhao</span><div class="contactlinks"><a class="out" href="mailto:yz5408@columbia.edu">Email</a><a class="out resume" target="_blank" rel="noopener" href="Yuezhou-Zhao-Resume.pdf">Resume</a><a class="out" href="https://www.linkedin.com/in/yuezhouzhao" target="_blank" rel="noopener">LinkedIn</a><a class="out" href="https://github.com/Yuezhou-Zhao" target="_blank" rel="noopener">GitHub</a></div></div><dialog id="cviewer" aria-label="Product screenshot"><div class="viewer-tools"><span>Swipe sideways to see more</span><button>Close ×</button></div><div class="viewer-scroll" tabindex="0" role="region" aria-label="Enlarged screenshot"><img alt="Original product screenshot"></div></dialog>
+</div>
+</main>
+<script src="common.js"></script>
+<script src="compliance-auditor.js"></script>
+</body></html>

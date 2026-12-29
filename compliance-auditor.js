@@ -1,0 +1,64 @@
+const audit=(()=>{
+ const box=q('#ca'), el=s=>box.querySelector(s), list=s=>Array.from(box.querySelectorAll(s));
+ const cards=[{"rule": "Equal termination rights", "result": "Violation", "clause": "Article 3.3", "reason": "Only Party A may terminate."}, {"rule": "Limit on late penalties", "result": "Violation", "clause": "Article 4.1", "reason": "The late penalty has no upper limit."}, {"rule": "Confidentiality clause", "result": "Compliant", "clause": "Article 5.1", "reason": "The contract contains a clear duty of confidentiality.", "note": "The full text of Article 5.1 is not included here. Ask Yuezhou for it."}], prompts=[
+ ['Can both parties end the contract on equal terms?','Look for another clause giving Party B the same right to terminate.'],
+ ['Is there a cap on late delivery penalties?','Check whether another clause caps the total penalty.'],
+ ['Does the contract require confidentiality?','Check whether an exception limits that duty.']
+ ], excerpts=["Party A may terminate this contract alone at any time, effective when the notice reaches Party B. Party B may not object or claim compensation for any reason.", "If Party B delivers late, it shall pay Party A 0.5% of the total contract price for each day of delay. There is no upper limit on the total penalty until Party B completes delivery.", "Both parties shall keep confidential the other party’s trade secrets…"];
+ const modes=['Standard','Strict','Max'], depths=['Read the contract and verify the quote.','Also look for evidence against the first decision.','Add an independent second review after the challenge.'];
+ const phases=['Read','Verify quote','Challenge','Second review','Result'];
+ const active=()=>[0,1,...(ui.cm?[2]:[]),...(ui.cm===2?[3]:[]),4];
+ let timer=null, paused=false;
+ function stop(){clearTimeout(timer);timer=null;paused=false}
+ function manual(fn){stop();fn();display();store()}
+ function group(sel,key,labels,action){
+  if(labels)el(sel).innerHTML=labels.map(t=>'<button>'+t+'</button>').join('');
+  list(sel+' button').forEach((b,i)=>b.onclick=()=>manual(()=>{ui[key]=i;action?.(i)}))
+ }
+ group('.csteps','cp',null,i=>{if(i===2)ui.cf=0});
+ group('.cmodes','cm',null,()=>ui.cf=0);
+ group('.cswitch','ci');group('.cflow','cf',phases);
+ for(const s of ['.crules','.cclauses','.cfindings'])group(s,'cr',cards.map(x=>x.rule));
+ list('[data-do]').forEach(b=>b.onclick=()=>{manual(()=>{ui.cp=+b.dataset.do;ui.cf=ui.cp===3?4:0});if(ui.cp===2&&!mode.matches){run();display()}list('.csteps button')[ui.cp].focus()});
+ function display(){
+ const i=ui.cr,c=cards[i], steps=active();
+ if(!steps.includes(ui.cf))ui.cf=0;
+ const notes=[prompts[i][0],'Check that the cited words appear in '+c.clause+'.',prompts[i][1],'Have an independent reviewer check the same rule against the contract.',c.result+' · '+c.reason];
+ list('.cpage').forEach((p,j)=>p.hidden=ui.cp!==j);
+ for(const [s,key] of Object.entries({csteps:'cp',cmodes:'cm',cswitch:'ci',cflow:'cf',crules:'cr',cclauses:'cr',cfindings:'cr'}))
+ list('.'+s+' button').forEach((b,j)=>b.setAttribute('aria-pressed',j===ui[key]));
+ list('.cclauses button').forEach((b,j)=>{
+ let t=excerpts[j], phrase=['Party A may terminate this contract alone at any time','There is no upper limit on the total penalty','Both parties shall keep confidential'][j];
+ b.innerHTML='<span class="ccap">'+cards[j].clause+'</span>　'+(j===i?t.replace(phrase,'<mark>'+phrase+'</mark>'):(j===2?'Both parties shall keep confidential…':t.split(' ').slice(0,7).join(' ')+'…'))
+ });
+ list('.cfindings button').forEach((b,j)=>{let r=cards[j];b.innerHTML='<b>'+r.rule+'</b><span><em>'+r.result+'</em>'+r.clause+'</span>'+(i===j?'<small>'+r.reason+'</small>':'')});
+ el('.cdepth').textContent=depths[ui.cm];
+ el('.cprogress').innerHTML=cards.map((r,j)=>'<div>'+r.rule+'<span>'+(ui.cf===4?r.result:phases[ui.cf])+' · '+r.clause+'</span></div>').join('');
+ el('.cphase').textContent=phases[ui.cf]+' · '+c.rule;
+ el('.cwhy').textContent=notes[ui.cf];
+ list('.cflow button').forEach((b,j)=>b.hidden=!steps.includes(j));
+ el('.cflowtext').textContent=c.rule+' — '+notes[ui.cf];
+ el('.chint').textContent=ui.cp===3?'Select a finding or a clause.':modes[ui.cm]+' · Illustrative replay';
+ list('.czoom img').forEach((b,j)=>b.hidden=j!==ui.ci);
+ el('#cplay').textContent=mode.matches?'Next step':timer?'Pause':paused?'Resume':'Replay review';
+ }
+ function run(){
+ timer=setTimeout(()=>{
+ if(ui.cp<2){ui.cp++;ui.cf=0}
+ else if(ui.cf===4){ui.cp=3;stop();display();store();return}
+ else ui.cf=active()[active().indexOf(ui.cf)+1];
+ run();display()
+ },2200)
+ }
+ el('#cplay').onclick=()=>{
+ if(timer){stop();paused=true}
+ else if(mode.matches){const a=active();if(ui.cp===2&&ui.cf!==4)ui.cf=a[a.indexOf(ui.cf)+1];else{ui.cp=(ui.cp+1)%4;ui.cf=0}}
+ else{if(!paused){ui.cp=0;ui.cf=0}paused=false;run()}
+ display();store()
+ };
+ const dialog=el('dialog');
+ el('.czoom').onclick=()=>{let img=list('.czoom img')[ui.ci];el('dialog img').src=img.src;el('dialog img').alt=img.alt;dialog.showModal();el('.viewer-scroll').scrollTo(0,0)};
+ el('dialog button').onclick=()=>dialog.close();
+ return {display,stop}
+})();
+audit.display();
