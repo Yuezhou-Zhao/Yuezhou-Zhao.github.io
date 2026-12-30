@@ -26,7 +26,7 @@ window.RESEARCH = {
         {
           "name": "Search",
           "description": "The search agent queried papers. It did not need the web.",
-          "path": "Parallel search   ·   arXiv + Web → Shared sources",
+          "path": "Paper search → Shared sources",
           "retry": ""
         },
         {
@@ -83,6 +83,7 @@ window.RESEARCH = {
           "source": 1,
           "result": "Supported",
           "reason": "The source reports better CoT performance on MMLU-Pro and contrasts that result with findings on the original MMLU.",
+          "note": "In the full paper, results on the original MMLU were mixed. With chain-of-thought, two of five models improved and three got worse (Table 3).",
           "text": "Chain-of-Thought reasoning improves performance on MMLU-Pro relative to direct answering, unlike the reported result on MMLU.",
           "original": "Chain-of-Thought reasoning improves performance on MMLU-Pro relative to direct answering, unlike the reported result on MMLU [1].",
           "quote": "models utilizing Chain of Thought (CoT) reasoning achieved better performance on MMLU-Pro compared to direct answering … in stark contrast to the findings on the original MMLU",
@@ -110,7 +111,7 @@ window.RESEARCH = {
         {
           "name": "Search",
           "description": "The search agent queried arXiv. It retrieved an abstract comparing single and multiple representations.",
-          "path": "Parallel search   ·   arXiv + Web → Shared sources",
+          "path": "Paper search → Shared sources",
           "retry": ""
         },
         {
@@ -186,7 +187,7 @@ window.RESEARCH = {
         {
           "name": "Search",
           "description": "The search agent queried the web, not arXiv.",
-          "path": "Parallel search   ·   arXiv + Web → Shared sources",
+          "path": "Web search → Shared sources",
           "retry": ""
         },
         {

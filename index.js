@@ -17,18 +17,20 @@ function point(){
  q('.leader path').setAttribute('d',d);
  q('.leader').style.color=runData.claims[ui.s]?.removed||runData.claims[ui.s]?.gap?'var(--red)':'var(--olive)';
 }
-q('.status').textContent='Click a sentence to see its source. '+(runData.caption||'Recorded run');
+const caption=runData.caption||'Recorded run';
 const steps=runData.workflow,again=q('#yp-replay');
-let timer=null,index=-1;
+const replay=replayClock();let index=-1;
 q('.byline').textContent=runData.question;
 const words=claimsAt('.sentences',i=>{end();ui.s=i;sentences()});
 words.forEach((b,i)=>b.classList.toggle('removed',!!(runData.claims[i].removed||runData.claims[i].gap)));
 ui.s=initialClaim();
 const path=steps.map(s=>element('span',s.name));
 q('.path').replaceChildren(...path);
-function end(){clearInterval(timer);timer=null;index=-1;again.textContent='Watch the run'}
+function end(){replay.cancel();index=-1;again.textContent=mode.matches?'Next step':'Watch the run'}
+end();
 function sentences(){
  const busy=index>=0&&index<steps.length;
+ q('.status').textContent=(busy?'':'Click a sentence to see its source. ')+caption;
  const c=runData.claims[ui.s];
  path.forEach((e,i)=>e.classList.toggle('current',i===Math.min(index,steps.length-1)));
  paper.classList.toggle('drafting',busy);
@@ -46,11 +48,19 @@ function next(){
 }
 function queue(){
  const c=runData.claims[ui.s],text=steps[index]?steps[index].description:c?c.text+' '+c.reason:'';
- timer=setTimeout(()=>{next();if(timer)queue()},readTime(text))
+ replay.schedule(()=>{next();if(index>=0)queue()},readTime(text))
 }
-again.onclick=()=>{if(timer){clearInterval(timer);timer=null;again.textContent='Resume';return}
- if(mode.matches){next();again.textContent='Next step';return}
- timer=-1;again.textContent='Pause';next();if(timer)queue()};
+again.onclick=()=>{
+ if(replay.playing){replay.pause();again.textContent='Resume';return}
+ if(mode.matches){next();return}
+ again.textContent='Pause';
+ if(replay.paused){replay.resume();return}
+ next();if(index>=0)queue()
+};
+q('.cite').addEventListener('focusin',()=>{
+ if(replay.playing){replay.pause();again.textContent='Resume'}
+});
+mode.addEventListener('change',()=>{end();ui.s=initialClaim();sentences()});
 function showMain(){
  bug.setAttribute('aria-expanded',String(ui.bug));q('#yp-bug').hidden=!ui.bug;
  sentences();

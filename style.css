@@ -1141,3 +1141,14 @@ body{--key:#1c3d63}
 #yp #lp .lrunrow>.lbarcell{display:block}
 #yp #lp .lrunrow>.lbarcell i{display:none}
 }
+.nb{white-space:nowrap}
+#yp #record div p{white-space:pre-line}
+.page #yp #ra-note .rnote{font-size:16px;line-height:1.42;margin-top:14px;padding-top:12px;border-top:1px solid #c9d6de}
+#yp #ra-view .toanswer{margin-top:1.1em;font:500 16px/1.4 var(--body);color:var(--blue);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;min-height:44px}
+#yp #lp #lplay,#yp #lp .lcase h2{scroll-margin:20px}
+
+#yp .ra-lines button{scroll-margin-block:16px}
+@media (prefers-reduced-motion:reduce){
+ #yp #lp button.playbtn#lplay{padding-inline:.55em;gap:.32em}
+ #yp #lp .lcontrols input{flex-basis:48px}
+}

@@ -20,3 +20,32 @@ if(q('.yp-inner')){
 function readTime(text){return Math.min(8000,Math.max(3500,1200+280*text.trim().split(/\s+/).length))}
 // Play buttons show a pause icon while something is playing.
 all('.playbtn').forEach(b=>{const set=()=>b.classList.toggle('playing',b.textContent==='Pause');new MutationObserver(set).observe(b,{childList:true,characterData:true,subtree:true});set()});
+
+// Preserve the unread part of the current step when pausing a recorded run.
+function replayClock() {
+ let id=null, due=0, remaining=0, action=null;
+ function schedule(fn,ms) {
+  cancel();
+  action=fn;
+  due=performance.now()+ms;
+  id=setTimeout(()=>{id=null;action=null;fn()},ms);
+ }
+ function cancel(){clearTimeout(id);id=null;action=null}
+ function pause(){
+  if(id===null)return;
+  clearTimeout(id);id=null;
+  remaining=Math.max(0,due-performance.now());
+ }
+ return {schedule,cancel,pause,
+  get playing(){return id!==null},
+  get paused(){return id===null&&action!==null},
+  resume(){if(this.paused)schedule(action,remaining)}
+ };
+}
+function keepFocusVisible(target) {
+ requestAnimationFrame(()=>{
+  if(!target||target!==document.activeElement)return;
+  const r=target.getBoundingClientRect();
+  if(r.top<4||r.bottom>innerHeight-4)target.scrollIntoView({block:'nearest'});
+ });
+}
