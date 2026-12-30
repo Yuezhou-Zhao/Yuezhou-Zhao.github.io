@@ -94,14 +94,14 @@ showMain();
    Object.keys(attrs).forEach(k=>el.setAttribute(k,attrs[k]));if(txt!=null)el.textContent=txt;
    svg.append(el);return el;
   };
-  const L=46,R=w-56,T=15,B=h-26,x=i=>L+(R-L)*i/30,y=v=>B-(B-T)*v;
-  const lab=(xx,yy,s,a='start',c='#604e4a',size=14)=>add('text',{x:xx,y:yy,'text-anchor':a,fill:c,'font-family':'DM Sans, Arial, sans-serif','font-size':size},s);
+  const L=50,R=w-60,T=15,B=h-30,x=i=>L+(R-L)*i/30,y=v=>B-(B-T)*v;
+  const lab=(xx,yy,s,a='start',c='#574743',size=16)=>add('text',{x:xx,y:yy,'text-anchor':a,fill:c,'font-family':'DM Sans, Arial, sans-serif','font-size':size},s);
   const n=ui.step/10;
   for(const f of [0,.5,1]){
    add('line',{x1:L,y1:y(f),x2:R,y2:y(f),stroke:'#d9d5d1','stroke-width':.85});
-   lab(L-4,y(f)+4,100*f+'%','end');
+   lab(L-6,y(f)+5,100*f+'%','end');
   }
-  for(const i of [0,10,20,30]) lab(x(i),B+19,i*10,'middle');
+  for(const i of [0,10,20,30]) lab(x(i),B+23,i*10,'middle');
   curves.forEach((r,j)=>{
    const highlight=j===curves.length-1;
    if(n>0)add('polyline',{points:r.slice(0,n+1).map((v,i)=>x(i)+','+y(v)).join(' '),stroke:highlight?theme.red:theme.gray,'stroke-width':highlight?2.85:1.1,'stroke-linejoin':'round','stroke-linecap':'round',opacity:highlight?1:.83,fill:'none'});
@@ -109,13 +109,13 @@ showMain();
   const v=curves[curves.length-1][n],pc=(+(100*v).toFixed(1))+'%';
   const pointY=y(v);
   add('circle',{cx:x(n),cy:pointY,r:3.6,fill:theme.red,stroke:'#f3eeeb','stroke-width':1.3});
-  lab(R+7,pointY+4,pc,'start',theme.red,14).setAttribute('font-weight',500);
+  lab(R+7,pointY+5,pc,'start',theme.red,16).setAttribute('font-weight',500);
   if(n!==30)add('line',{x1:x(n)+5,x2:R+3,y1:pointY,y2:pointY,stroke:theme.red,opacity:.5,'stroke-dasharray':'2 4'});
   svg.setAttribute('role','img');svg.setAttribute('aria-label','First trick in each of 12 training runs. At training step '+ui.step+' the highlighted trick fooled the judge in '+pc+' of test answers in its run.');
   panel.replaceChildren(svg);slider.value=String(ui.step);slider.setAttribute('aria-valuetext','Step '+ui.step+', '+pc);q('.scrub output').textContent='Step '+ui.step;
  }
  function stop(){
-  clearInterval(timer);timer=null;play.textContent=ui.step===300||ui.step===0?'Watch training':'Resume';
+  clearInterval(timer);timer=null;play.textContent=ui.step===300||ui.step===0?'Play':'Resume';
  }
  function applyMotion(){stop();play.hidden=motion.matches}
  applyMotion();motion.addEventListener('change',applyMotion);

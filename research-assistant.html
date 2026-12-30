@@ -7,7 +7,7 @@
 <meta property="og:type" content="website"><meta property="og:image" content="https://yuezhou-zhao.github.io/share.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yuezhou-zhao.github.io/share.png">
-<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css?v=a0f4a0a9">
 </head><body><main id="yp"><div id="ra-view" aria-label="Research Assistant">
  <header><a href="index.html">            <div class="sign" role="img" aria-label="Yuezhou Zhao">
               <svg viewBox="0 0 283 74" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
@@ -51,7 +51,7 @@
 <div class="runlinks"></div><details id="record" class="record"><summary>Claims and evidence</summary><div></div></details></div>
 <section id="run-results" hidden><h2>Results</h2><table class="models"></table></section>
  <div class="ra-story ra-fix" id="mapping">
-  <h2>What broke, and how I fixed it</h2>
+  <h2>Fixing the citation numbers</h2>
   <div><p>The writer and the checker were reading two different source lists. The scores looked normal, but many citation numbers pointed to the wrong papers. Now every step uses one list.</p>
   <div class="ra-test">
     <h3>Citation numbers pointing to the right source</h3>
@@ -59,15 +59,15 @@
     <small>Test on 10 questions with real search and a simulated model. It checks the numbering, not whether each claim is true.</small>
   </div></div>
  </div>
- <div class="ra-story"><h2>Could a smaller model route the search?</h2><div>
+ <div class="ra-story"><h2>A smaller model for choosing sources</h2><div>
 <p>I fine-tuned Qwen2.5-1.5B with LoRA to choose where to search. On 130 held-out questions, it came within 1.6 percentage points of <span class="together">GPT-4o mini</span>.</p>
 <table class="models"><thead><tr><th>Router</th><th>Accuracy</th></tr></thead><tbody><tr><td>Always choose arXiv</td><td>53.8%</td></tr><tr><td>Qwen2.5-1.5B + LoRA</td><td>83.8%</td></tr><tr><td><span class="together">GPT-4o mini</span></td><td>85.4%</td></tr></tbody></table>
 <p>At the 95th percentile, routing took 1.15 seconds locally on Apple Silicon and 5.90 seconds through the <span class="together">GPT-4o mini</span> API.</p><small>Separate routing experiment. The main assistant still uses an API router. These scores measure search selection, not answer quality.</small></div></div>
 <div class="ra-foot"><a class="ra-home" href="index.html#yp-work">← All projects</a><a class="to-audit" href="compliance-auditor.html">Compliance Auditor →</a></div><div class="endlinks"><span>Yuezhou Zhao</span><div class="contactlinks"><a class="out" href="mailto:yz5408@columbia.edu">Email</a><a class="out resume" target="_blank" rel="noopener" href="Yuezhou-Zhao-Resume.pdf">Resume</a><a class="out" href="https://www.linkedin.com/in/yuezhouzhao" target="_blank" rel="noopener">LinkedIn</a><a class="out" href="https://github.com/Yuezhou-Zhao" target="_blank" rel="noopener">GitHub</a></div></div>
 </div>
 </main>
-<script src="common.js"></script>
-<script src="research-data.js"></script>
-<script src="run.js"></script>
-<script src="research-assistant.js"></script>
+<script src="common.js?v=59c73f38"></script>
+<script src="research-data.js?v=b9a10187"></script>
+<script src="run.js?v=3bb59e6d"></script>
+<script src="research-assistant.js?v=453341fa"></script>
 </body></html>

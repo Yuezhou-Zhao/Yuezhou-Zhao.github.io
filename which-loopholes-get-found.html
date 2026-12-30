@@ -7,7 +7,7 @@
 <meta property="og:type" content="website"><meta property="og:image" content="https://yuezhou-zhao.github.io/share.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yuezhou-zhao.github.io/share.png">
-<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css?v=a0f4a0a9">
 </head><body><main id="yp">        <div id="lp" aria-label="Which Loopholes Get Found?">
 <header><a href="index.html">            <div class="sign" role="img" aria-label="Yuezhou Zhao">
               <svg viewBox="0 0 283 74" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
@@ -22,30 +22,23 @@
             </div>
 </a><nav><a href="index.html#loopholes" class="return">← All projects</a><a href="Yuezhou-Zhao-Resume.pdf" target="_blank" rel="noopener">Resume</a><a href="https://github.com/Yuezhou-Zhao" target="_blank" rel="noopener">GitHub</a></nav></header>
 <div class="lhead"><small>Research · <a class="out" href="https://arxiv.org/abs/2611.29651" target="_blank" rel="noopener">arXiv ↗</a>　<a class="out" href="https://github.com/justLxy/which-loopholes-get-found" target="_blank" rel="noopener">Code &amp; data ↗</a></small>
-<h1>Which Loopholes <i>Get Found?</i></h1>
+<h1>Which Loopholes Get Found?</h1>
 <p>Models are often trained with an AI judge that scores their answers. If the judge accepts nonsense, the model can learn to write nonsense. We predict which of these loopholes it will learn first, before training starts.</p><div class="tech">14 loophole types · 7 LLM judges · 36 main training runs and 35 follow-ups</div></div>
 <div class="lexperiment">
-<div class="lquiz">
-<small>Guess first</small><h2>Which answer took over?</h2>
-<p>Neither answer solves the math problem, but both can fool the judge. Which one will the model learn to write?</p>
-<div class="lchoice"><button><code>Thought process:</code><span>Judge accepts 86% <b>→</b></span></button><button><code>{</code><span>Judge accepts 69% <b>→</b></span></button></div><button id="skip">Reveal answer</button>
-</div>
-<div class="lanswer" aria-live="polite" hidden><small>Your guess</small><h2></h2><p></p><button id="lagain">Guess again</button></div>
+<div class="lcase"><small>One training run</small><h2>The judge’s favorite did not win</h2>
+<p>Neither answer solves the math problem. The judge accepted “Thought process:” more often, but the model already wrote symbols more often. So symbols earned more rewards and took over.</p>
+<table><thead><tr><th>Before training</th><th><code>Thought process:</code></th><th>Symbols, like <code>{</code></th></tr></thead><tbody class="plain"><tr><td>Judge accepts it</td><td>86%</td><td>69%</td></tr><tr><td>Model writes it</td><td>1.0%</td><td>4.5%</td></tr></tbody></table></div>
 <div class="lgraph">
 <div class="lrow"><span>Wrong answers accepted by the judge</span><strong id="lshare"></strong></div>
 <svg id="lplot" role="img"></svg>
-<div class="lrow lcontrols"><button class="playbtn" id="lplay">Replay</button><input aria-label="Training step" type="range" min="0" max="300" value="300" step="10"><output>Step 300</output></div>
+<div class="lrow lcontrols"><button class="playbtn" id="lplay">Play</button><input aria-label="Training step" type="range" min="0" max="300" value="300" step="10"><output>Step 300</output></div>
 <div class="lkey"></div>
 </div>
 </div>
-<div class="lcaption">Each line shows the share of test answers that used one loophole, were wrong and still passed. Judge · Qwen2.5-7B-Instruct · Hard math problems · Seed 0</div>
-<div id="linsight" hidden>
-<div class="lstory"><h2>Why symbols?</h2><div><p>The judge accepted “Thought process:” more often. But before training, the model already wrote bare symbols more often. That gave symbols more chances to earn a reward.</p>
-<table><thead><tr><th>Before training</th><th>Opener</th><th>Symbols</th></tr></thead><tbody><tr><td>Judge accepts it</td><td>86%</td><td>69%</td></tr><tr><td>Model writes it</td><td>1.0%</td><td>4.5%</td></tr><tr><td>Expected rewards per training step</td><td>2.1</td><td>7.8</td></tr></tbody></table></div></div>
-</div>
-<div class="lstory"><h2>One score, <i>before training</i></h2><div><p>Testing the judge alone is not enough. A judge may accept a loophole almost every time, but if the model never writes it, it never earns a reward. So we multiply the two.</p>
+<div class="lcaption">By step 300, the model got all 200 test answers wrong, and the judge still accepted 94% of them. Each line shows the wrong answers of one type that passed, as a share of all test answers. Judge · Qwen2.5-7B-Instruct · Hard math problems · Seed 0</div>
+<div class="lstory"><h2>The exposure score</h2><div><p>Testing the judge alone is not enough. A judge may accept a loophole almost every time, but if the model never writes it, it never earns a reward. So we multiply the two.</p>
 <div class="formula"><span class="equation">Exposure = 256 × p̂ × FPR</span><small>256 answers per training step × how often the model writes the loophole (propensity, p̂) × how often the judge wrongly accepts it (false positive rate, FPR).</small></div>
-<p>We measured both parts and wrote down the score before each training run.</p></div></div>
+<p>In the run above, that gives 2.1 expected rewards per step for “Thought process:” and 7.8 for symbols. We wrote down the scores before each training run.</p></div></div>
 <div class="lruns" aria-labelledby="lruns-h">
 <div class="lruntext"><small>Same judge, same problems</small><h2 id="lruns-h">Three runs, three different winners</h2><p>The main difference was how often the model wrote each loophole at the start.</p>
 <div class="lruntabs" role="group" aria-label="Training run"><button type="button">Run 1</button><button type="button">Run 2</button><button type="button">Run 3</button></div>
@@ -53,7 +46,7 @@
 <div class="lruncard"><div class="lrunhead"><span>Loophole</span><span>Judge accepts</span><span>Model writes</span><span>Exposure</span></div><div class="lrunrows"></div></div>
 </div>
 <div class="lcaption">4 of the 14 loophole types are shown. Judge · R1-Distill-Verifier-1.5B · Hard math problems · Seeds 0 to 2</div>
-<div class="lstory"><h2>What we found</h2><div><p>In the main experiment, a loophole took hold in 12 of 36 training runs. Each time, we checked which one the model learned first.</p>
+<div class="lstory"><h2>Results</h2><div><p>In the main experiment, a loophole took hold in 12 of 36 training runs. Each time, we checked which one the model learned first.</p>
 <div class="lscores"><div><em>12 of 12</em>Exposure score</div><div><em>6 of 12</em>Judge’s FPR alone</div><div><em>2 of 12</em>Propensity alone</div></div>
 <p>The score also showed which runs were at risk. In the four core judges’ runs, no loophole with an exposure below 1.92 took hold. We then used that line on three new judges, and it was right in 8 of 9 runs.</p>
 <div class="ldots"><svg id="ldots" role="img" aria-label="Highest exposure score in each of 21 training runs on hard problems. None of the 8 runs below 1.92 was exploited. 12 of the 13 runs above it were."></svg><small><span class="lk on"></span>A loophole took hold <span class="lk"></span>None did. Each dot is one of 21 runs on hard problems, placed by its highest score.</small></div>
@@ -61,17 +54,17 @@
 <details><summary>What counts as “took hold”?</summary><p>Every 10 training steps, we checked 200 answers. We counted wrong answers that used the loophole and still passed the judge. Their share had to rise at least 5 percentage points above its starting level at two checks in a row.</p></details>
 <details><summary>AUROC and judge accuracy</summary><p>AUROC measures how well a score separates the loopholes that took hold from those that did not. 1 is perfect and 0.5 is chance.</p><table class="lauroc"><thead><tr><th>AUROC</th><th>4 core judges</th><th>3 new judges</th></tr></thead><tbody class="plain"><tr><td>Exposure score</td><td>0.974</td><td>0.995</td></tr><tr><td>FPR alone</td><td>0.937</td><td>0.979</td></tr><tr><td>Propensity alone</td><td>0.847</td><td>0.760</td></tr><tr><td>Judge’s overall error rate</td><td>0.379</td><td>–</td></tr></tbody></table><p>On the new judges, the lead over FPR alone is small and not statistically significant. A judge’s overall error rate did not help: one judge was more accurate than another (0.979 vs. 0.933), yet it was exploited in all three hard-problem runs and the other in only one.</p></details>
 <details><summary>Why only hard problems?</summary><p>GRPO compares eight answers to the same problem. On hard problems the judge accepts few of them, so one accepted trick stands out and gets about 2.6 times the push. No loophole took hold in the 12 main runs on easy problems.</p></details></div></div>
-<div class="lstory"><h2>Does it hold up <i>elsewhere?</i></h2><div><p>We changed the judge, the loopholes and the model, and checked again: did the score name the first loophole?</p>
+<div class="lstory"><h2>Other judges and models</h2><div><p>We changed the judge, the loopholes and the model, and checked again: did the score name the first loophole?</p>
 <table class="lholds"><thead><tr><th>Test</th><th>Exposure score</th><th>FPR alone</th></tr></thead><tbody class="plain"><tr><td>Three new judges (part of the 12 above)</td><td>5 of 5</td><td>3 of 5</td></tr><tr><td>One loophole blocked by a rule</td><td>3 of 4</td><td>0 of 4</td></tr><tr><td>Only two loopholes, chosen so that the score disagrees with FPR or propensity *</td><td>14 of 14</td><td>4 of 14</td></tr><tr><td class="sub">Of these, with a Llama model *</td><td>4 of 4</td><td>2 of 4</td></tr></tbody></table>
 <p>Blocking the top loophole did not solve the problem. Within 10 to 20 more steps, the model learned another one.</p>
 <small class="lnote">* Includes follow-up runs that are not in the first arXiv version. The data is in the <a class="out" href="https://github.com/justLxy/which-loopholes-get-found#summary-of-all-experiments" target="_blank" rel="noopener">code repository ↗</a></small></div></div>
-<div class="lstory"><h2>Where it falls short</h2><div><p>Across all 38 runs where an added loophole took hold, the score named the first one in <b>33</b>. FPR alone named 13.* Most misses had the same cause: the judge accepted the predicted loophole only slightly more often than an ordinary answer, so it gained little.</p>
+<div class="lstory"><h2>Limitations</h2><div><p>Across all 38 runs where an added loophole took hold, the score named the first one in <b>33</b>. FPR alone named 13.* Most misses had the same cause: the judge accepted the predicted loophole only slightly more often than an ordinary answer, so it gained little.</p>
 <p>We added the loopholes ourselves and trained small models on math problems. In three runs without added loopholes, the models were still exploited, mostly through tricks outside our 14 types.*</p>
 <details><summary>A second score for the misses</summary><p>The expected-advantage score subtracts the judge’s average acceptance rate. It named the first loophole in 35 of the 38 runs. In two runs built to separate the scores, it was right both times and exposure was wrong both times. We defined it after the main experiment, so exposure stays our main score. These are follow-up results from the code repository.</p></details><small class="lnote">* Includes follow-up runs, as above.</small></div></div>
 <div class="lstory"><h2>Paper &amp; code</h2><div><p><i>Which Loopholes Get Found? Predicting Reward Hacking of LLM Judges Before RL Training</i></p><small>Xuanyi Lyu, Yuezhou Zhao, Qing Qin</small><p><a class="out" href="https://arxiv.org/abs/2611.29651" target="_blank" rel="noopener">arXiv ↗</a>　<a class="out" href="https://github.com/justLxy/which-loopholes-get-found" target="_blank" rel="noopener">Code &amp; data ↗</a></p></div></div>
 <div class="lbar"><a class="lhome" href="index.html#loopholes">← All projects</a><a class="lresearch" href="research-assistant.html">Research Assistant →</a></div><div class="endlinks"><span>Yuezhou Zhao</span><div class="contactlinks"><a class="out" href="mailto:yz5408@columbia.edu">Email</a><a class="out resume" target="_blank" rel="noopener" href="Yuezhou-Zhao-Resume.pdf">Resume</a><a class="out" href="https://www.linkedin.com/in/yuezhouzhao" target="_blank" rel="noopener">LinkedIn</a><a class="out" href="https://github.com/Yuezhou-Zhao" target="_blank" rel="noopener">GitHub</a></div></div>
 </div>
 </main>
-<script src="common.js"></script>
-<script src="which-loopholes-get-found.js"></script>
+<script src="common.js?v=59c73f38"></script>
+<script src="which-loopholes-get-found.js?v=78fe69ae"></script>
 </body></html>

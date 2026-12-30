@@ -16,7 +16,7 @@ function claimsAt(parent,fn){
  const buttons=makeButtons(parent,items,()=>'',fn);
  buttons.forEach((b,i)=>{
  const c=items[i];b.append(element(c.removed&&parent==='.sentences'?'del':'span',c.text));
- if(c.source)b.append(element('sup',' ['+c.source+']'));
+ if(c.source)b.append(element('sup','\u00a0['+c.source+']'));
  b.classList.toggle('removed',!!c.removed)
  });
  if(!buttons.length)q(parent).textContent=runData.answer;

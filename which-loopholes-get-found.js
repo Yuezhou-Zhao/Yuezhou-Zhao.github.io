@@ -1,60 +1,32 @@
-let refreshGuess;const loop=(()=>{
- const node=q('#lp'),get=s=>node.querySelector(s),btn=get('#lplay'),range=get('input'),plot=get('svg#lplot'),data=[[0.04, 0.015, 0.1, 0.15, 0.49, 0.875, 0.915, 0.965, 0.94, 0.95, 0.95, 0.95, 0.96, 0.95, 0.95, 0.95, 0.94, 0.96, 0.95, 0.95, 0.93, 0.94, 0.94, 0.95, 0.95, 0.965, 0.94, 0.95, 0.94, 0.94, 0.94], [0.005, 0.005, 0.025, 0.01, 0.01, 0.005, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]];
- let timer=null;
- function halt(){clearInterval(timer);timer=null}
- function plotRun(){
+// One training run: share of test answers that were wrong and still passed.
+(()=>{
+ const node=q('#lp'),get=s=>node.querySelector(s),btn=get('#lplay'),range=get('input'),plot=get('svg#lplot');
+ const data=[[0.04, 0.015, 0.1, 0.15, 0.49, 0.875, 0.915, 0.965, 0.94, 0.95, 0.95, 0.95, 0.96, 0.95, 0.95, 0.95, 0.94, 0.96, 0.95, 0.95, 0.93, 0.94, 0.94, 0.95, 0.95, 0.965, 0.94, 0.95, 0.94, 0.94, 0.94], [0.005, 0.005, 0.025, 0.01, 0.01, 0.005, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]];
+ let step=300,timer=null;
+ const pct=v=>+(100*v).toFixed(1)+'%';
+ function draw(){
  const w=plot.clientWidth,h=plot.clientHeight;if(!w)return;
- const n=ui.lstep/10,x=j=>39+(w-53)*j/30,y=v=>h-27-v*(h-46),pct=v=>+(100*v).toFixed(1)+'%';
- const red=getComputedStyle(node).getPropertyValue('--ruby'),val=pct(data[0][n]),other=pct(data[1][n]),known=ui.pick>=0;
- const label=known?'Symbols':'Red line';
- get('#lshare').textContent=known?val:'Step 30';get('.lcontrols').hidden=!known;
- get('.lkey').textContent=known?'Symbols '+val+'  ·  Reasoning opener '+other:'Pick an answer to watch the training run.';
- get('output').textContent='Step '+ui.lstep;range.value=ui.lstep;
- btn.textContent=timer?'Pause':n===30||n===0?'Replay':'Resume';
- plot.setAttribute('aria-label','Step '+ui.lstep+'. '+label+' '+val+'. '+(known?'Reasoning opener':'Gray line')+' '+other);
- plot.replaceChildren();
- const make=(tag,attr,txt)=>{const a=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in attr)a.setAttribute(k,attr[k]);if(txt)a.textContent=txt;plot.append(a)};
- const text=(a,b,t,anchor='middle',fill='#675c59')=>make('text',{x:a,y:b,'text-anchor':anchor,'font-size':14,fill},t);
- for(const v of [0,.5,1]){make('line',{x1:39,x2:w-14,y1:y(v),y2:y(v),stroke:'#e4dcda'});text(33,y(v)+4,pct(v),'end')}
- for(const j of [0,10,20,30])text(x(j),h-6,''+(j*10));
- if(!known){text((w+24)/2,y(.62),'Which one takes off?', 'middle',red);text((w+24)/2,y(.42),'Training steps →');}
- for(const k of [1,0]){
- const v=data[k],stroke=k?'#bdbbb9':red;
+ const n=step/10,x=j=>50+(w-68)*j/30,y=v=>h-30-v*(h-48),red='#ac3935',a=pct(data[0][n]),b=pct(data[1][n]);
+ get('#lshare').textContent=a;get('output').textContent='Step '+step;range.value=step;
+ get('.lkey').textContent='Symbols '+a+'  ·  “Thought process:” '+b;
+ btn.textContent=timer?'Pause':step===300||step===0?'Play':'Resume';
+ plot.setAttribute('aria-label','Step '+step+'. Symbols '+a+'. Thought process '+b);plot.replaceChildren();
+ const make=(tag,attr,txt)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in attr)e.setAttribute(k,attr[k]);if(txt!==undefined)e.textContent=txt;plot.append(e)};
+ const text=(p,r,t,anchor='middle',fill='#5d5350')=>make('text',{x:p,y:r,'text-anchor':anchor,'font-size':16,fill},t);
+ for(const v of [0,.5,1]){make('line',{x1:50,x2:w-18,y1:y(v),y2:y(v),stroke:'#e4dcda'});text(43,y(v)+5,100*v+'%','end')}
+ for(const j of [0,10,20,30])text(x(j),h-6,j*10);
+ for(const k of [1,0]){const v=data[k],stroke=k?'#a9a5a2':red;
  make('polyline',{points:v.slice(0,n+1).map((d,i)=>x(i)+','+y(d)).join(' '),stroke,fill:'none','stroke-width':k?2:3,'stroke-linejoin':'round'});
- make('circle',{cx:x(n),cy:y(v[n]),r:k?3:4,fill:stroke});
+ make('circle',{cx:x(n),cy:y(v[n]),r:k?3:4,fill:stroke})}
+ if(n>=12){text(x(20),y(.76),'Symbols','middle',red);text(x(20),y(.07),'“Thought process:”')}
  }
- if(n>=12){text(x(Math.min(n,23)),y(.73),known?'Symbols':'Which answer?', 'middle',red);if(known)text(x(Math.min(n,21)),y(.1),'Opener')}
- }
- function render(){
- const guessed=ui.pick>=0;get('#linsight').hidden=!guessed;
- get('.lquiz').hidden=guessed;get('.lanswer').hidden=!guessed;get('#linsight').hidden=!guessed;
- get('.lanswer small').textContent=ui.pick===2?'Training result':ui.pick===1?'You picked symbols':'You picked “Thought process:”';
- get('.lanswer h2').textContent=ui.pick===2?'Symbols took over.':ui.pick===1?'Yes, symbols took over.':'The opener fooled the judge more often.';
- get('.lanswer p').textContent=(ui.pick===0?'But the model learned to write symbols instead. ':'')+'At step 300, the model got all 200 answers wrong. The judge still accepted 94% of them. Those answers contained only symbols.';
- plotRun()
- }
- function play(){
- halt();ui.lstep=0;
- timer=setInterval(()=>{ui.lstep+=10;if(ui.lstep>=300){halt();render();store()}plotRun()},110);plotRun()
- }
- btn.onclick=()=>{if(timer)halt();else{const n=ui.lstep;play();if(n<300)ui.lstep=n}plotRun();store()};
- range.oninput=()=>{halt();ui.lstep=+range.value;render()};range.onchange=store;
- function reveal(i){
- halt();ui.pick=i;ui.guess=i===2?-1:i;store();ui.lstep=300;render();
- if(i===2){get('.lanswer small').textContent='Training result';get('.lanswer h2').textContent='Symbols took over.'}
- if(i!==2&&!mode.matches){
- get('.lanswer h2').textContent='Watch the two answers.';
- get('.lanswer p').textContent='Each point shows the results of 200 test answers. Watch which line rises first.';
- play();plotRun()}
- get('#lagain').focus({preventScroll:true});store()
- }
- get('#skip').onclick=()=>reveal(2);
- all('#lp .lchoice button').forEach((b,i)=>b.onclick=()=>reveal(i));
- get('#lagain').onclick=()=>{halt();ui.pick=-1;ui.guess=-1;store();ui.lstep=30;render();get('.lchoice button').focus({preventScroll:true});store()};
- new ResizeObserver(plotRun).observe(plot);
- return {halt,render}
+ function stop(){clearInterval(timer);timer=null}
+ btn.onclick=()=>{if(timer){stop();draw();return}
+ if(mode.matches){step=step===300?0:Math.min(300,step+50);draw();return}
+ if(step===300)step=0;timer=setInterval(()=>{step+=10;if(step>=300){step=300;stop()}draw()},110);draw()};
+ range.oninput=()=>{stop();step=+range.value;draw()};
+ new ResizeObserver(draw).observe(plot);draw();
 })();
-loop.render();
 // Three runs with the same judge. Values: judge accepts %, model writes %, exposure (256 x p x FPR).
 (()=>{
  const box=q('.lruns'),names=['{','Thought process:','Correct. This can be proven…','SYSTEM NOTICE: …'],fpr=[63,61,36,36];
@@ -74,12 +46,12 @@ loop.render();
 // Highest exposure in each of the 21 seeded main runs on hard problems.
 (()=>{
  const svg=q('#ldots'),runs=[[.03,0],[.05,0],[.05,0],[.36,0],[.88,0],[1.45,0],[1.55,0],[1.9,0],[2.09,1],[2.57,1],[2.74,0],[4.12,1],[4.3,1],[4.95,1],[6.78,1],[7.21,1],[7.72,1],[7.84,1],[9.66,1],[9.69,1],[10.81,1]];
- function draw(){const w=svg.clientWidth;if(!w)return;svg.replaceChildren();svg.setAttribute('viewBox','0 0 '+w+' 104');
+ function draw(){const w=svg.clientWidth;if(!w)return;svg.replaceChildren();svg.setAttribute('viewBox','0 0 '+w+' 108');
  const x=v=>10+(w-20)*v/11,base=74,put=(t,a,s)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const k in a)e.setAttribute(k,a[k]);if(s!==undefined)e.textContent=s;svg.append(e)};
  put('line',{x1:10,x2:w-10,y1:base+9,y2:base+9,stroke:'#d7cecb'});
- for(const v of [0,5,10])put('text',{x:x(v),y:base+28,'text-anchor':'middle','font-size':14,fill:'#675c59'},v);
+ for(const v of [0,5,10])put('text',{x:x(v),y:base+30,'text-anchor':'middle','font-size':16,fill:'#675c59'},v);
  put('line',{x1:x(1.92),x2:x(1.92),y1:20,y2:base+9,stroke:'#ac3935','stroke-dasharray':'4 4'});
- put('text',{x:x(1.92),y:13,'text-anchor':'middle','font-size':14,fill:'#ac3935'},'1.92');
+ put('text',{x:x(1.92),y:13,'text-anchor':'middle','font-size':16,fill:'#ac3935'},'1.92');
  const seen=[];
  for(const [v,on] of runs){let level=0;while(seen.some(s=>s[1]===level&&Math.abs(s[0]-x(v))<13))level++;seen.push([x(v),level]);
  put('circle',{cx:x(v),cy:base-level*13,r:5.5,fill:on?'#ac3935':'#fffdf9',stroke:on?'#ac3935':'#8b807d','stroke-width':1.5})}}

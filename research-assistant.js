@@ -13,10 +13,10 @@ function diagram(){
  const a=pts[j],b=pts[j-1],txt=runData.workflow[j].retry;
  if(small){
  const xx=a.r+17;path('M'+a.r+' '+a.y+' H'+xx+' V'+b.y+' H'+(b.r+3)+' m5 -4 -5 4 5 4');
- add('text',{x:xx+6,y:(a.y+b.y)/2+4,fill:'#345369','font-size':14},txt)
+ add('text',{x:xx+6,y:(a.y+b.y)/2+4,fill:'#345369','font-size':16},txt)
  }else{
  const yy=Math.max(a.b,b.b)+22;path('M'+a.x+' '+a.b+' V'+yy+' H'+b.x+' V'+(b.b+3)+' m-4 5 4 -5 4 5');
- add('text',{x:(a.x+b.x)/2,y:yy+19,fill:'#345369','text-anchor':'middle','font-size':14},txt)
+ add('text',{x:(a.x+b.x)/2,y:yy+19,fill:'#345369','text-anchor':'middle','font-size':16},txt)
  }
  }
 }
