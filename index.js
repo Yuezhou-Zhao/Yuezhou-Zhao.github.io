@@ -11,13 +11,13 @@ function point(){
   const x=picked.right-r.left+6,a=note.left-r.left-9;
   d='M'+x+' '+y+' C'+(x+(a-x)*.44)+' '+(y+4)+' '+(a-32)+' '+(b-2)+' '+a+' '+b+' m-9 -5 9 5 -9 5';
  }else{
-  const x=picked.left-r.left-.044*root.clientWidth,a=note.left-r.left-9;
+  const x=picked.left-r.left-Math.min(18,.044*root.clientWidth),a=note.left-r.left-9;
   d='M'+x+' '+y+' C'+(x-8)+' '+(y+14)+' '+(x-6)+' '+b+' '+a+' '+b+' m-7 -5 7 5 -8 4';
  }
  q('.leader path').setAttribute('d',d);
  q('.leader').style.color=runData.claims[ui.s]?.removed||runData.claims[ui.s]?.gap?'var(--red)':'var(--olive)';
 }
-q('.status').textContent=runData.caption||'Recorded run';
+q('.status').textContent='Click a sentence to see its source. '+(runData.caption||'Recorded run');
 const steps=runData.workflow,again=q('#yp-replay');
 let timer=null,index=-1;
 q('.byline').textContent=runData.question;
@@ -37,7 +37,7 @@ function sentences(){
  q('.leader').style.visibility=busy||!c?'hidden':'visible';
  q('#yp-note').classList.toggle('ok',!busy&&!c?.removed&&!c?.gap);
  q('.scribble').textContent=busy?steps[index].name:c?.result||'No answer';
- q('#yp-note p').textContent=busy?'':c?.reason||'';
+ q('#yp-note p').textContent=busy?'':c?.quote&&!c.removed?'Found in the source:':c?.reason||'';showEvidence(q('.cite'),busy?null:c);
  selectedButton(words,busy?-1:ui.s);point()
 }
 function next(){
@@ -95,7 +95,7 @@ showMain();
    svg.append(el);return el;
   };
   const L=50,R=w-60,T=15,B=h-30,x=i=>L+(R-L)*i/30,y=v=>B-(B-T)*v;
-  const lab=(xx,yy,s,a='start',c='#574743',size=16)=>add('text',{x:xx,y:yy,'text-anchor':a,fill:c,'font-family':'DM Sans, Arial, sans-serif','font-size':size},s);
+  const lab=(xx,yy,s,a='start',c='#574743',size=16)=>add('text',{x:xx,y:yy,'text-anchor':a,fill:c,'font-family':'Source, Arial, sans-serif','font-size':size},s);
   const n=ui.step/10;
   for(const f of [0,.5,1]){
    add('line',{x1:L,y1:y(f),x2:R,y2:y(f),stroke:'#d9d5d1','stroke-width':.85});

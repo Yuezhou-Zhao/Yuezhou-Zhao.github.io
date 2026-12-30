@@ -23,3 +23,12 @@ function claimsAt(parent,fn){
  return buttons
 }
 function selectedButton(list,index){list.forEach((b,i)=>b.setAttribute('aria-pressed',i===index))}
+// The evidence behind one sentence: the recorded quote, its source, and any other cited sources.
+function showEvidence(box,c){
+ box.replaceChildren();if(!c||!c.quote||!c.source)return;
+ const link=(n,text)=>{const a=element('a',text);a.href=runData.sources[n-1];a.target='_blank';a.rel='noopener';a.className='out';return a};
+ if(c.removed)box.append(element('small','Closest passage in the source'));
+ box.append(element('blockquote','“'+c.quote+'”'),link(c.source,'Open source ['+c.source+'] ↗'));
+ const more=[...new Set((c.original||'').match(/\[(\d+)\]/g)||[])].map(x=>+x.slice(1,-1)).filter(n=>n!==c.source);
+ if(more.length){const s=element('small','Also cited: ');more.forEach(n=>s.append(link(n,'['+n+']'),' '));box.append(s)}
+}

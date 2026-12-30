@@ -62,3 +62,4 @@ const audit=(()=>{
  return {display,stop}
 })();
 audit.display();
+{const b=all('.cviews button');b.forEach((x,i)=>x.onclick=()=>{audit.stop();audit.display();b.forEach((y,j)=>y.setAttribute('aria-pressed',i===j));q('.clab').hidden=i===1;q('.cproduct').hidden=i===0})}

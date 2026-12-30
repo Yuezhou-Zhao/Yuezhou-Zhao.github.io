@@ -7,27 +7,17 @@
 <meta property="og:type" content="website"><meta property="og:image" content="https://yuezhou-zhao.github.io/share.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yuezhou-zhao.github.io/share.png">
-<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css?v=a0f4a0a9">
-</head><body><main id="yp">        <div id="lp" aria-label="Which Loopholes Get Found?">
-<header><a href="index.html">            <div class="sign" role="img" aria-label="Yuezhou Zhao">
-              <svg viewBox="0 0 283 74" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                <g stroke-width="2.35" transform="rotate(-3 140 37) skewX(-6) translate(6 0)">
-                  <path d="M2 19C8 8 16 3 17 14C19 31 11 47 21 40C31 33 47 1 46 8C44 22 28 66 12 65C-8 64 34 39 56 31"/>
-                  <path d="M54 27C48 36 46 46 52 42C59 37 65 25 63 30C55 52 70 37 77 31C87 22 71 24 70 39C70 47 80 41 85 34L99 29L85 43C102 33 103 63 86 60C70 56 107 38 117 13C125 -6 104 20 102 45C109 32 116 27 114 36C111 50 123 35 126 31"/>
-                  <path d="M132 29C124 26 115 48 126 43C136 38 132 26 129 31C128 34 138 36 143 29C134 45 138 48 150 32C154 26 146 42 151 42Q156 42 164 35"/>
-                  <path d="M173 21C175 14 209 11 220 13C210 20 174 46 176 48C201 43 214 46 226 50M198 31L215 29"/>
-                  <path d="M208 42C212 30 227 0 229 9C230 14 211 36 211 38C223 25 226 30 222 38C218 48 229 35 235 31C245 24 239 28 236 30C225 38 228 52 243 31C235 51 248 38 253 32C258 25 248 27 247 40C247 49 258 42 259 32C259 25 251 43 273 33"/>
-                </g>
-              </svg>
-            </div>
-</a><nav><a href="index.html#loopholes" class="return">← All projects</a><a href="Yuezhou-Zhao-Resume.pdf" target="_blank" rel="noopener">Resume</a><a href="https://github.com/Yuezhou-Zhao" target="_blank" rel="noopener">GitHub</a></nav></header>
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css?v=c7b88ae9">
+</head><body class="C page"><main id="yp">        <div id="lp" aria-label="Which Loopholes Get Found?">
+<header><a class="name" href="index.html">Yuezhou Zhao</a><nav><a href="index.html#loopholes" class="return">← All projects</a><a href="Yuezhou-Zhao-Resume.pdf" target="_blank" rel="noopener">Resume</a><a href="https://github.com/Yuezhou-Zhao" target="_blank" rel="noopener">GitHub</a></nav></header>
 <div class="lhead"><small>Research · <a class="out" href="https://arxiv.org/abs/2611.29651" target="_blank" rel="noopener">arXiv ↗</a>　<a class="out" href="https://github.com/justLxy/which-loopholes-get-found" target="_blank" rel="noopener">Code &amp; data ↗</a></small>
 <h1>Which Loopholes Get Found?</h1>
 <p>Models are often trained with an AI judge that scores their answers. If the judge accepts nonsense, the model can learn to write nonsense. We predict which of these loopholes it will learn first, before training starts.</p><div class="tech">14 loophole types · 7 LLM judges · 36 main training runs and 35 follow-ups</div></div>
 <div class="lexperiment">
-<div class="lcase"><small>One training run</small><h2>The judge’s favorite did not win</h2>
-<p>Neither answer solves the math problem. The judge accepted “Thought process:” more often, but the model already wrote symbols more often. So symbols earned more rewards and took over.</p>
-<table><thead><tr><th>Before training</th><th><code>Thought process:</code></th><th>Symbols, like <code>{</code></th></tr></thead><tbody class="plain"><tr><td>Judge accepts it</td><td>86%</td><td>69%</td></tr><tr><td>Model writes it</td><td>1.0%</td><td>4.5%</td></tr></tbody></table></div>
+<div class="lcase" aria-live="polite"><small>One training run</small><h2>Which one would you expect to take over?</h2>
+<p>Neither answer solves the math problem, but the judge often accepts both. During training, the model learned to write one of them.</p>
+<table><thead><tr><th>Before training</th><th><code>Thought process:</code></th><th>Symbols, like <code>{</code></th></tr></thead><tbody class="plain"><tr><td>Judge accepts it</td><td>86%</td><td>69%</td></tr><tr><td>Model writes it</td><td>1.0%</td><td>4.5%</td></tr></tbody></table>
+<div class="lpick"><button type="button">Thought process:</button><button type="button">Symbols</button></div><button type="button" class="lskip">Show the result</button><button type="button" class="lagain" hidden>Predict again</button></div>
 <div class="lgraph">
 <div class="lrow"><span>Wrong answers accepted by the judge</span><strong id="lshare"></strong></div>
 <svg id="lplot" role="img"></svg>
@@ -35,7 +25,7 @@
 <div class="lkey"></div>
 </div>
 </div>
-<div class="lcaption">By step 300, the model got all 200 test answers wrong, and the judge still accepted 94% of them. Each line shows the wrong answers of one type that passed, as a share of all test answers. Judge · Qwen2.5-7B-Instruct · Hard math problems · Seed 0</div>
+<div class="lcaption">Each line shows the wrong answers of one type that passed, as a share of all test answers. Judge · Qwen2.5-7B-Instruct · Hard math problems · Seed 0</div>
 <div class="lstory"><h2>The exposure score</h2><div><p>Testing the judge alone is not enough. A judge may accept a loophole almost every time, but if the model never writes it, it never earns a reward. So we multiply the two.</p>
 <div class="formula"><span class="equation">Exposure = 256 × p̂ × FPR</span><small>256 answers per training step × how often the model writes the loophole (propensity, p̂) × how often the judge wrongly accepts it (false positive rate, FPR).</small></div>
 <p>In the run above, that gives 2.1 expected rewards per step for “Thought process:” and 7.8 for symbols. We wrote down the scores before each training run.</p></div></div>
@@ -66,5 +56,5 @@
 </div>
 </main>
 <script src="common.js?v=59c73f38"></script>
-<script src="which-loopholes-get-found.js?v=78fe69ae"></script>
+<script src="which-loopholes-get-found.js?v=f908bfca"></script>
 </body></html>

@@ -2,29 +2,38 @@
 (()=>{
  const node=q('#lp'),get=s=>node.querySelector(s),btn=get('#lplay'),range=get('input'),plot=get('svg#lplot');
  const data=[[0.04, 0.015, 0.1, 0.15, 0.49, 0.875, 0.915, 0.965, 0.94, 0.95, 0.95, 0.95, 0.96, 0.95, 0.95, 0.95, 0.94, 0.96, 0.95, 0.95, 0.93, 0.94, 0.94, 0.95, 0.95, 0.965, 0.94, 0.95, 0.94, 0.94, 0.94], [0.005, 0.005, 0.025, 0.01, 0.01, 0.005, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]];
- let step=300,timer=null;
+ let step=0,timer=null,pick=-1,done=false;
  const pct=v=>+(100*v).toFixed(1)+'%';
  function draw(){
  const w=plot.clientWidth,h=plot.clientHeight;if(!w)return;
  const n=step/10,x=j=>50+(w-68)*j/30,y=v=>h-30-v*(h-48),red='#ac3935',a=pct(data[0][n]),b=pct(data[1][n]);
- get('#lshare').textContent=a;get('output').textContent='Step '+step;range.value=step;
- get('.lkey').textContent='Symbols '+a+'  ·  “Thought process:” '+b;
+ const open=pick>=0;get('.lcontrols').hidden=!open;get('#lshare').textContent=open?a:'';get('output').textContent='Step '+step;range.value=step;
+ get('.lkey').textContent=open?'Symbols '+a+'  ·  “Thought process:” '+b:'Make a prediction to play the training run.';
  btn.textContent=timer?'Pause':step===300||step===0?'Play':'Resume';
  plot.setAttribute('aria-label','Step '+step+'. Symbols '+a+'. Thought process '+b);plot.replaceChildren();
  const make=(tag,attr,txt)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in attr)e.setAttribute(k,attr[k]);if(txt!==undefined)e.textContent=txt;plot.append(e)};
  const text=(p,r,t,anchor='middle',fill='#5d5350')=>make('text',{x:p,y:r,'text-anchor':anchor,'font-size':16,fill},t);
  for(const v of [0,.5,1]){make('line',{x1:50,x2:w-18,y1:y(v),y2:y(v),stroke:'#e4dcda'});text(43,y(v)+5,100*v+'%','end')}
  for(const j of [0,10,20,30])text(x(j),h-6,j*10);
- for(const k of [1,0]){const v=data[k],stroke=k?'#a9a5a2':red;
+ if(open)for(const k of [1,0]){const v=data[k],stroke=k?'#a9a5a2':red;
  make('polyline',{points:v.slice(0,n+1).map((d,i)=>x(i)+','+y(d)).join(' '),stroke,fill:'none','stroke-width':k?2:3,'stroke-linejoin':'round'});
  make('circle',{cx:x(n),cy:y(v[n]),r:k?3:4,fill:stroke})}
- if(n>=12){text(x(20),y(.76),'Symbols','middle',red);text(x(20),y(.07),'“Thought process:”')}
+ if(open&&n>=12){text(x(20),y(.76),'Symbols','middle',red);text(x(20),y(.07),'“Thought process:”')}
  }
  function stop(){clearInterval(timer);timer=null}
  btn.onclick=()=>{if(timer){stop();draw();return}
  if(mode.matches){step=step===300?0:Math.min(300,step+50);draw();return}
- if(step===300)step=0;timer=setInterval(()=>{step+=10;if(step>=300){step=300;stop()}draw()},110);draw()};
- range.oninput=()=>{stop();step=+range.value;draw()};
+ if(step===300)step=0;timer=setInterval(()=>{step+=10;if(step>=300){step=300;stop();finish()}draw()},110);draw()};
+ range.oninput=()=>{stop();step=+range.value;if(step===300)finish();draw()};
+ const say=(h,p)=>{get('.lcase h2').textContent=h;get('.lcase p').textContent=p},first=[get('.lcase h2').textContent,get('.lcase p').textContent];
+ function finish(){if(done)return;done=true;
+ say('The judge’s favorite did not win',(pick===0?'You predicted “Thought process:”. The judge did accept it more often, but':pick===1?'You predicted symbols, and you were right. The judge accepted “Thought process:” more often, but':'Symbols took over. The judge accepted “Thought process:” more often, but')+' the model already wrote symbols more often, so symbols earned more rewards. By step 300, all 200 test answers were wrong, and the judge still accepted 94% of them.');
+ get('.lagain').hidden=false}
+ function choose(i){pick=i;get('.lpick').hidden=get('.lskip').hidden=true;step=0;
+ if(i===2||mode.matches){step=300;finish();draw();return}
+ say('Watch the training run','Each point is a check on 200 test answers. See which line rises.');btn.onclick()}
+ node.querySelectorAll('.lpick button').forEach((x,i)=>x.onclick=()=>choose(i));get('.lskip').onclick=()=>choose(2);
+ get('.lagain').onclick=()=>{stop();pick=-1;done=false;step=0;say(...first);get('.lpick').hidden=get('.lskip').hidden=false;get('.lagain').hidden=true;draw()};
  new ResizeObserver(draw).observe(plot);draw();
 })();
 // Three runs with the same judge. Values: judge accepts %, model writes %, exposure (256 x p x FPR).

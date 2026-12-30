@@ -44,8 +44,8 @@ function draw(){
  const color=claim?.removed&&!step?'#964334':'#315945';
  q('.ra-arrow').style.color=color;q('#ra-note h3').style.color=color;
  q('#ra-note h3').textContent=step?'Workflow':claim?.result||'No answer';
- q('#ra-note p').textContent=step?step.path:claim?.reason||runData.answer;
- q('.ra-caption span').textContent=step?step.name:claim?'Select a claim to inspect the evidence.':'No claims returned.';
+ q('#ra-note p').textContent=step?step.path:claim?.quote&&!claim.removed?'Found in the source:':claim?.reason||runData.answer;showEvidence(q('#ra-note .cite'),step?null:claim);
+ q('.ra-caption span').textContent=step?step.name:claim?'Click a sentence to see its source.':'No claims returned.';
  if(done&&claim)linkRA()
 }
 function selectClaim(i){stop();stage=-1;selected=i;draw()}
