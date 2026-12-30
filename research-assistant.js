@@ -53,10 +53,14 @@ function advance(){
  if(++stage>=flow.length){selected=stage-flow.length;if(selected>=line.length){stop();selected=initialClaim();stage=-1}}
  draw()
 }
+function queue(){
+ const c=runData.claims[selected],text=flow[stage]?flow[stage].description:c?c.text+' '+c.reason:'';
+ timer=setTimeout(()=>{advance();if(timer)queue()},readTime(text))
+}
 play.onclick=()=>{
  if(timer){stop();play.textContent='Resume';return}
- if(!mode.matches){timer=setInterval(advance,1800);play.textContent='Pause'}
- advance()
+ if(mode.matches){advance();return}
+ timer=-1;play.textContent='Pause';advance();if(timer)queue()
 };
 function showView(i){stop();selectedButton(all('.switcher button'),i);q('.arch').hidden=!i;q('.ra-lab').hidden=!!i;if(!i)draw();else diagram()}
 all('.switcher button').forEach((b,i)=>b.onclick=()=>showView(i));

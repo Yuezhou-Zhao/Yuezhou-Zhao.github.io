@@ -1,3 +1,6 @@
+// The home page shows the run that is easiest to follow, with the missing part as its last line.
+runData=model.runs[model.home]||runData;
+if(runData.missing)runData={...runData,claims:[...runData.claims,{text:'Not covered by the sources: '+runData.missing[0].toLowerCase()+runData.missing.slice(1)+'.',result:'Not found',reason:'No source gave this number, so the assistant says so instead of guessing.',gap:true}]};
 const bug=q('.more'),paper=q('.proof');
 function point(){
  const r=paper.getBoundingClientRect();if(!r.width||!words[ui.s])return;
@@ -12,13 +15,14 @@ function point(){
   d='M'+x+' '+y+' C'+(x-8)+' '+(y+14)+' '+(x-6)+' '+b+' '+a+' '+b+' m-7 -5 7 5 -8 4';
  }
  q('.leader path').setAttribute('d',d);
- q('.leader').style.color=runData.claims[ui.s]?.removed?'var(--red)':'var(--olive)';
+ q('.leader').style.color=runData.claims[ui.s]?.removed||runData.claims[ui.s]?.gap?'var(--red)':'var(--olive)';
 }
 q('.status').textContent=runData.caption||'Recorded run';
 const steps=runData.workflow,again=q('#yp-replay');
 let timer=null,index=-1;
 q('.byline').textContent=runData.question;
 const words=claimsAt('.sentences',i=>{end();ui.s=i;sentences()});
+words.forEach((b,i)=>b.classList.toggle('removed',!!(runData.claims[i].removed||runData.claims[i].gap)));
 ui.s=initialClaim();
 const path=steps.map(s=>element('span',s.name));
 q('.path').replaceChildren(...path);
@@ -31,7 +35,7 @@ function sentences(){
  paper.classList.toggle('writing',index>=0);
  q('.draft-note').textContent=busy?steps[index].description:'';
  q('.leader').style.visibility=busy||!c?'hidden':'visible';
- q('#yp-note').classList.toggle('ok',!busy&&!c?.removed);
+ q('#yp-note').classList.toggle('ok',!busy&&!c?.removed&&!c?.gap);
  q('.scribble').textContent=busy?steps[index].name:c?.result||'No answer';
  q('#yp-note p').textContent=busy?'':c?.reason||'';
  selectedButton(words,busy?-1:ui.s);point()
@@ -40,9 +44,13 @@ function next(){
  index++;if(index>=steps.length)ui.s=index-steps.length;
  if(index>=steps.length+words.length){end();ui.s=initialClaim()}sentences()
 }
+function queue(){
+ const c=runData.claims[ui.s],text=steps[index]?steps[index].description:c?c.text+' '+c.reason:'';
+ timer=setTimeout(()=>{next();if(timer)queue()},readTime(text))
+}
 again.onclick=()=>{if(timer){clearInterval(timer);timer=null;again.textContent='Resume';return}
  if(mode.matches){next();again.textContent='Next step';return}
- timer=setInterval(next,1400);again.textContent='Pause';next()};
+ timer=-1;again.textContent='Pause';next();if(timer)queue()};
 function showMain(){
  bug.setAttribute('aria-expanded',String(ui.bug));q('#yp-bug').hidden=!ui.bug;
  sentences();

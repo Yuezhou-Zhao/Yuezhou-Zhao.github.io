@@ -1,5 +1,6 @@
 window.RESEARCH = {
   "featured": "partial",
+  "home": "none",
   "links": {
     "code": "",
     "demo": ""

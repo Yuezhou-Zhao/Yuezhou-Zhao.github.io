@@ -47,13 +47,13 @@ const audit=(()=>{
  if(ui.cp<2){ui.cp++;ui.cf=0}
  else if(ui.cf===4){ui.cp=3;stop();display();store();return}
  else ui.cf=active()[active().indexOf(ui.cf)+1];
- run();display()
- },2200)
+ display();run()
+ },readTime((list('.cpage')[ui.cp].querySelector('.cexplain')||el('.cwhy')).textContent))
  }
  el('#cplay').onclick=()=>{
  if(timer){stop();paused=true}
  else if(mode.matches){const a=active();if(ui.cp===2&&ui.cf!==4)ui.cf=a[a.indexOf(ui.cf)+1];else{ui.cp=(ui.cp+1)%4;ui.cf=0}}
- else{if(!paused){ui.cp=0;ui.cf=0}paused=false;run()}
+ else{if(!paused){ui.cp=0;ui.cf=0}paused=false;timer=-1;display();run()}
  display();store()
  };
  const dialog=el('dialog');

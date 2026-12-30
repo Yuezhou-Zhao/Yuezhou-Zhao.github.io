@@ -26,11 +26,11 @@
           <div class="hello">
             <h1>I build AI systems <i>and catch their mistakes.</i></h1>
             <p>I’m <b>Yuezhou Zhao</b>, a data science master’s student at Columbia.<br>I’m looking for a Summer 2027 AI engineering or machine learning internship.</p>
-<p class="history">At Recurrent AI, I built hybrid search and reranking that raised Recall@5 from 84.5% to 95.6%. At H3C, I worked on a team that automated contract review. <a class="out to-paper" href="which-loopholes-get-found.html">My research</a> explores how language models learn to fool their judges.</p>
+<p class="history">At Recurrent AI, I built hybrid search and reranking that raised Recall@5 from 84.5% to 95.6%. At H3C, I worked on a team that automated contract review. <a class="out to-paper" href="which-loopholes-get-found.html">My research</a> predicts how language models exploit AI judges.</p>
 <div class="jump"><a href="#yp-work">Research Assistant</a><a href="#auditor">Compliance Auditor</a><a href="#loopholes">Which Loopholes Get Found?</a></div>
           </div>
           <section id="yp-work" aria-labelledby="yp-research-title">
-            <div class="project-type">Multi-Agent Research Assistant</div><div class="proof">
+            <div class="phead"><div class="project-type">Personal project</div><h2 id="yp-research-title">Multi-Agent Research Assistant</h2><p>An LLM agent that searches papers and the web, checks each sentence against its cited source, and reports what it could not find.</p></div><div class="proof">
               <div class="sheet">
                 <div class="byline"></div>
                 <div class="draft-note" aria-hidden="true"></div>
@@ -43,10 +43,9 @@
               <div class="ex-control"><button type="button" id="yp-replay">Replay</button><div class="path"></div><small class="status">Recorded · abridged</small></div>
             </div>
             <div class="lead-copy">
-              <h2 id="yp-research-title">A research assistant that checks every sentence it writes</h2>
-              <div>
-                <p>It searches papers and the web, writes an answer, and compares each sentence with its source. I fixed a bug that sent readers to the wrong papers. In a simulated-model test, correct citation mappings rose from 31/60 to 60/60.</p><div class="tech">LangGraph · Hybrid retrieval · Citation verification</div>
-                <a class="open-case" href="research-assistant.html">See how it works →</a><button type="button" class="more" aria-expanded="false" aria-controls="yp-bug">What broke, and how I fixed it</button>
+                            <div>
+                <p>I traced wrong citations to two mismatched source lists and fixed the pipeline. In a test with a simulated model, correct citation mappings rose from <b>31/60 to 60/60</b>.</p><div class="tech">LangGraph · Hybrid retrieval · Citation verification</div>
+                <a class="open-case" href="research-assistant.html">See how it works →</a><button hidden type="button" class="more" aria-expanded="false" aria-controls="yp-bug">What broke, and how I fixed it</button>
               </div>
             </div>
             <div class="inset" id="yp-bug" hidden>
@@ -56,7 +55,7 @@
           </section>
           <div id="yz-pair" lang="en" aria-label="Yuezhou Zhao · Projects">
   <div class="yz-columns">
-    <section id="auditor" class="contract" aria-labelledby="zt-a"><div class="project-type">H3C · AI Engineering Internship</div>
+    <section id="auditor" class="contract" aria-labelledby="zt-a"><div class="phead"><div class="project-type">H3C internship · Team project</div><h2 id="zt-a">Compliance Auditor</h2><p>LLM agents that check long contracts against a set of rules and quote the passage for each finding.</p></div>
       <div class="demo">
         <div class="rule-pick" role="group" aria-label="Contract rule">
           <button type="button" aria-controls="z-quote" aria-pressed="true">Termination</button>
@@ -80,9 +79,8 @@
         </div>
         <small>Synthetic contract, translated from Chinese.</small>
       </div>
-      <h2 id="zt-a">Finding risky clauses in long contracts</h2>
-      <p class="lede">During my internship at H3C, our team built a tool that checks each rule against the full contract. Reusing the document across checks cut time to first token by 32%.</p><div class="tech">Parallel checks · Quote verification · vLLM</div>
-      <a class="open-case to-audit" href="compliance-auditor.html">Read the case study →</a><details id="zr-flow">
+      <p class="lede">Prefix caching cut time to first token by <strong>32%</strong>. After the internship, I built a new checker with public data: accuracy rose from <strong>83.7% to 89.0%</strong> at about one fifth of the cost.</p><div class="tech">Parallel checks · Quote verification · vLLM</div>
+      <a class="open-case to-audit" href="compliance-auditor.html">Read the case study →</a><details id="zr-flow" hidden>
         <summary>How a rule is checked</summary>
         <div class="inside">
           <p>The rules run in parallel. Here’s how the tool checks one of them.</p>
@@ -98,16 +96,15 @@
         </div>
       </details>
     </section>
-    <section id="loopholes" class="paper" aria-labelledby="zt-b"><div class="project-type">Which Loopholes Get Found? · Research</div>
+    <section id="loopholes" class="paper" aria-labelledby="zt-b"><div class="phead"><div class="project-type">Research paper · Co-author</div><h2 id="zt-b">Which Loopholes Get Found?</h2><p>Models trained with an AI judge can learn to exploit its mistakes. We predict which loophole comes first, so it can be patched before training.</p></div>
       <div class="demo">
-        <div class="chart-title">Wrong answers accepted by the judge</div>
+        <div class="chart-title">Wrong answers accepted by the AI judge</div>
         <div class="curves"></div>
         <div class="scrub"><button type="button" id="zr-replay">Replay training</button><input type="range" min="0" max="300" step="10" value="300" aria-label="Training step"><output>Step 300</output></div>
-        <small>Each line tracks the first shortcut to take hold in one run, as a share of all test answers. The <strong>thick red line</strong> is the example in “Guess the trick.”</small>
+        <small>Each line is one training run. In the <strong>red</strong> one, the judge ended up accepting 94% of the answers, and all of them were wrong.</small>
       </div>
-      <h2 id="zt-b">Predicting how a model will cheat</h2>
-      <p class="lede">A trick took hold in 12 of 36 runs. In <strong>all 12</strong>, our top pick before training was the first trick to take hold. Ranking tricks by how often they fooled the AI judge got <strong>6 of 12</strong> right.</p><div class="tech">GRPO · LLM judges · Reward hacking</div>
-      <a class="open-case to-paper" href="which-loopholes-get-found.html">Explore the paper →</a><details id="zr-guess">
+      <p class="lede">A loophole took hold in 12 of 36 training runs. Our exposure score predicted the first one in <strong>all 12</strong>. The judge’s false positive rate alone got <strong>6</strong> right.</p><div class="tech">GRPO · LLM judges · Reward hacking</div>
+      <a class="open-case to-paper" href="which-loopholes-get-found.html">Explore the paper →</a><details id="zr-guess" hidden>
         <summary>Guess the trick</summary>
         <div class="inside">
           <h3>Which trick took over?</h3>
@@ -132,7 +129,7 @@
             <div id="yp-experience" aria-label="Experience">
               <div><time>2026–27</time><span>Columbia University, MS in Data Science</span></div>
               <div><time>2026</time><span>AI Engineer Intern · H3C<small>Parallel contract review and evidence verification</small></span></div>
-              <div><time>2024</time><span>LLM Engineer Intern · Recurrent AI<small>Hybrid retrieval and reranking for RAG · Recall@5 rose from 84.5% to 95.6%</small></span></div>
+              <div><time>2024–25</time><span>LLM Engineer Intern · Recurrent AI<small>Hybrid retrieval and reranking for RAG · Recall@5 rose from 84.5% to 95.6%</small></span></div>
               <div><time>2020–24</time><span>New York University, Data Science and Mathematics</span></div>
             </div>
             <div id="yp-contact" aria-label="Contact">

@@ -16,3 +16,5 @@ if(q('.yp-inner')){
  const back=q('.return');
  all('.lhome,.back-c,.ra-home').forEach(a=>a.href=back.href)
 }
+// How long a replay step stays: longer texts stay longer.
+function readTime(text){return Math.min(8000,Math.max(3500,1200+280*text.trim().split(/\s+/).length))}
