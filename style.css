@@ -674,8 +674,8 @@ body{margin:0;background:#faf9f5}#yp{max-width:1100px}
 #yp button.playbtn:is(#yp-replay,#zr-replay,.ra-play,#cplay,#lplay):hover{filter:brightness(1.14);text-decoration:none}
 #yp button.playbtn::before{content:"";width:.72em;height:.86em;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
 #yp button.playbtn.playing::before{clip-path:polygon(0 0,34% 0,34% 100%,66% 100%,66% 0,100% 0,100% 100%,0 100%)}
-#yp .ex-control{margin:16px 0 12px;gap:8px 20px}#yp .ex-control .path{flex:1 1 auto;flex-wrap:nowrap;white-space:nowrap}#yp .ex-control .status{flex:0 0 auto}#yp #lp .lcontrols{margin-bottom:8px}
-@container(max-width:900px){#yp .ex-control{flex-wrap:wrap}#yp .ex-control .path{flex-wrap:wrap}}
+#yp .ex-control{margin:16px 0 12px;gap:8px 20px}#yp .ex-control .path{flex:1 1 auto;flex-wrap:nowrap;white-space:nowrap}#yp .ex-control .status{flex:0 1 auto}#yp #lp .lcontrols{margin-bottom:8px}
+@container(max-width:1090px){#yp .ex-control{flex-wrap:wrap}#yp .ex-control .path{flex-wrap:wrap}}
 #yp #yp-replay{min-width:9.6em}#yp #lp #lplay{min-width:6.6em;padding:0 .9em}
 #yp .ra-play{min-width:9.8em}#yp #cplay{min-width:11em}#yp #yz-pair #zr-replay{min-width:9.6em}
 @container(max-width:680px){#yp #ra-view .ra-question{flex-wrap:wrap}#yp #ra-view .ra-question h2{flex:1 0 100%}#yp #ca .ctools{flex-wrap:wrap}}
