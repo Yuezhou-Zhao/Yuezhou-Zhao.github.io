@@ -7,7 +7,7 @@
 <meta property="og:type" content="website"><meta property="og:image" content="https://yuezhou-zhao.github.io/share.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yuezhou-zhao.github.io/share.png">
-<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css?v=c7b88ae9">
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css?v=fd768598">
 </head><body class="C page"><main id="yp"><div id="ra-view" aria-label="Research Assistant">
  <header><a class="name" href="index.html">Yuezhou Zhao</a><nav><a href="index.html#yp-work" class="return">← All projects</a><a href="Yuezhou-Zhao-Resume.pdf" target="_blank" rel="noopener">Resume</a><a href="https://github.com/Yuezhou-Zhao" target="_blank" rel="noopener">GitHub</a></nav></header>
  <div class="ra-head">
@@ -16,7 +16,7 @@
  </div>
 <div id="tools"></div>
 <div class="ra-ends" role="group" aria-label="Recorded runs" hidden><span>Example:</span><button>Full answer</button><button>Partial answer</button><button>Missing detail</button></div>
-<p id="pending" role="status" hidden></p><div id="run"> <div class="switcher"><button aria-pressed="true">Answer</button><button aria-pressed="false">How it works</button></div>
+<p id="pending" role="status" hidden></p><div id="run"> 
 <div class="arch" hidden><h2>How a question becomes an answer</h2>
 <div class="flowpic">
 <div class="chain"></div><svg class="routesvg" aria-hidden="true"></svg>
@@ -38,6 +38,10 @@
  </div>
 <div class="runlinks"></div><details id="record" class="record"><summary>Claims and evidence</summary><div></div></details></div>
 <section id="run-results" hidden><h2>Results</h2><table class="models"></table></section>
+ <div class="ra-story built"><div class="bintro"><h2>How it is built</h2><p>A single model that searches and writes can cite a paper that says something else. So the work is split: two agents only search, one step writes, and separate steps check the evidence before and after writing.</p></div>
+<div class="build"><div class="bhead"><span></span><span>Step</span><span>What it does</span><span>Example</span></div><div class="brow"><span class="bn">1</span><div><h3>Plan</h3><small>Model</small></div><p>Keeps a clear question as it is, or splits it into smaller ones.</p><p class="bex"><span class="blab">Example: </span>Kept as one question</p></div><div class="brow"><span class="bn">2</span><div><h3>Search</h3><small>Two agents, in parallel</small></div><p>The paper agent searches an index of 5,000 arXiv papers by keyword and by meaning, then reranks the results. The web agent picks its own tools for up to four steps: search the web, search all of arXiv, or open a page.</p><p class="bex"><span class="blab">Example: </span>One abstract on dense retrieval</p></div><div class="brow"><span class="bn">3</span><div><h3>Evidence check</h3><small>Model</small></div><p>Asks how well the sources cover each part of the question. A gap leads to one more search. If nothing is covered, it stops and writes no answer.</p><p class="bex"><span class="blab">Example: </span>Gap found, so it searched again</p></div><div class="brow"><span class="bn">4</span><div><h3>Write</h3><small>Model</small></div><p>Drafts the answer sentence by sentence, each with its citations.</p><p class="bex"><span class="blab">Example: </span>Three sentences</p></div><div class="brow"><span class="bn">5</span><div><h3>Sentence check</h3><small>Model, then code</small></div><p>A judge must copy the passage that supports each sentence. Code then confirms that the passage is really in the source.</p><p class="bex"><span class="blab">Example: </span>Two supported, one not</p></div><div class="brow"><span class="bn">6</span><div><h3>Rewrite or remove</h3><small>Model, then code</small></div><p>An unsupported sentence is rewritten once. If it fails again, it is removed, and the answer says so.</p><p class="bex"><span class="blab">Example: </span>Still not supported, so it was removed</p></div></div>
+<p class="bnote">The example is the BM25 question above. A question uses at most 12 model calls. The recorded runs on this page are from an earlier version, which made one fixed web search instead of choosing its own tools.</p></div>
+ <div class="ra-story"><h2>Letting the web agent choose its tools</h2><div><p>The first version always made one web search. Now the agent sees each result and decides what to do next.</p><p>This costs about twice as much and takes longer. I kept it because I preferred its answers in a blind comparison: 7 of 10 questions, against 2 for the fixed search. An automatic check found the two versions close.</p><small>Ten development questions. Both versions could search all of arXiv. This is a small sample, not a final result.</small></div></div>
  <div class="ra-story ra-fix" id="mapping">
   <h2>Why the citations pointed to the wrong papers</h2>
   <div><p>The writer and the checker were reading two different source lists. The scores looked normal, but many citation numbers pointed to the wrong papers. Now every step uses one list.</p>
@@ -51,6 +55,7 @@
 <p>I fine-tuned Qwen2.5-1.5B with LoRA to choose where to search. On 130 held-out questions, it came within 1.6 percentage points of <span class="together">GPT-4o mini</span>.</p>
 <table class="models"><thead><tr><th>Router</th><th>Accuracy</th></tr></thead><tbody><tr><td>Always choose arXiv</td><td>53.8%</td></tr><tr><td>Qwen2.5-1.5B + LoRA</td><td>83.8%</td></tr><tr><td><span class="together">GPT-4o mini</span></td><td>85.4%</td></tr></tbody></table>
 <p>At the 95th percentile, routing took 1.15 seconds locally on Apple Silicon and 5.90 seconds through the <span class="together">GPT-4o mini</span> API.</p><small>Separate routing experiment. The main assistant still uses an API router. These scores measure search selection, not answer quality.</small></div></div>
+<div class="ra-story"><h2>Limitations</h2><div><p>It mostly reads abstracts of papers, so it can miss what appears only in the full text. The checks can also miss errors, so open the source before you rely on a sentence.</p><p>I am now labeling answers by hand for the final evaluation. Until then, this page makes no claim about overall accuracy.</p></div></div>
 <div class="ra-foot"><a class="ra-home" href="index.html#yp-work">← All projects</a><a class="to-audit" href="compliance-auditor.html">Compliance Auditor →</a></div><div class="endlinks"><span>Yuezhou Zhao</span><div class="contactlinks"><a class="out" href="mailto:yz5408@columbia.edu">Email</a><a class="out resume" target="_blank" rel="noopener" href="Yuezhou-Zhao-Resume.pdf">Resume</a><a class="out" href="https://www.linkedin.com/in/yuezhouzhao" target="_blank" rel="noopener">LinkedIn</a><a class="out" href="https://github.com/Yuezhou-Zhao" target="_blank" rel="noopener">GitHub</a></div></div>
 </div>
 </main>

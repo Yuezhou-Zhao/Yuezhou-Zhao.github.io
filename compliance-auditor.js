@@ -5,9 +5,10 @@ const audit=(()=>{
  ['Is there a cap on late delivery penalties?','Check whether another clause caps the total penalty.'],
  ['Does the contract require confidentiality?','Check whether an exception limits that duty.']
  ], excerpts=["Party A may terminate this contract alone at any time, effective when the notice reaches Party B. Party B may not object or claim compensation for any reason.", "If Party B delivers late, it shall pay Party A 0.5% of the total contract price for each day of delay. There is no upper limit on the total penalty until Party B completes delivery.", "Both parties shall keep confidential the other party’s trade secrets…"];
- const modes=['Standard','Strict','Max'], depths=['Read the contract and verify the quote.','Also look for evidence against the first decision.','Add an independent second review after the challenge.'];
- const phases=['Read','Verify quote','Challenge','Second review','Result'];
- const active=()=>[0,1,...(ui.cm?[2]:[]),...(ui.cm===2?[3]:[]),4];
+ const modes=['Standard','Strict','Max'], depths=['One assessment, then the quote check.','Challenge the first answer if it is a violation, unclear or low-confidence.','Then validate violations, low-confidence results and changed verdicts again.'];
+ const phases=['Initial assessment','Quote check','Adversarial challenge','Independent validation','Result'];
+ const passes=i=>cards[i].result==='Compliant';
+ const active=()=>[0,1,...(ui.cm&&!passes(ui.cr)?[2]:[]),...(ui.cm===2&&!passes(ui.cr)?[3]:[]),4];
  let timer=null, paused=false;
  function stop(){clearTimeout(timer);timer=null;paused=false}
  function manual(fn){stop();fn();display();store()}
@@ -17,15 +18,15 @@ const audit=(()=>{
  }
  group('.csteps','cp',null,i=>{if(i===2)ui.cf=0});
  group('.cmodes','cm',null,()=>ui.cf=0);
- group('.cswitch','ci');group('.cflow','cf',phases);
+ group('.cswitch','ci');
  for(const s of ['.crules','.cclauses','.cfindings'])group(s,'cr',cards.map(x=>x.rule));
  list('[data-do]').forEach(b=>b.onclick=()=>{manual(()=>{ui.cp=+b.dataset.do;ui.cf=ui.cp===3?4:0});if(ui.cp===2&&!mode.matches){run();display()}list('.csteps button')[ui.cp].focus()});
  function display(){
  const i=ui.cr,c=cards[i], steps=active();
  if(!steps.includes(ui.cf))ui.cf=0;
- const notes=[prompts[i][0],'Check that the cited words appear in '+c.clause+'.',prompts[i][1],'Have an independent reviewer check the same rule against the contract.',c.result+' · '+c.reason];
+ const notes=[prompts[i][0],'Check that the cited words appear in '+c.clause+'.',prompts[i][1],'In a new call, check the verdict and its quotes against the contract.',c.result+' · '+c.reason+(ui.cm&&passes(i)?' A confident pass skips the other reviews.':'')];
  list('.cpage').forEach((p,j)=>p.hidden=ui.cp!==j);
- for(const [s,key] of Object.entries({csteps:'cp',cmodes:'cm',cswitch:'ci',cflow:'cf',crules:'cr',cclauses:'cr',cfindings:'cr'}))
+ for(const [s,key] of Object.entries({csteps:'cp',cmodes:'cm',cswitch:'ci',crules:'cr',cclauses:'cr',cfindings:'cr'}))
  list('.'+s+' button').forEach((b,j)=>b.setAttribute('aria-pressed',j===ui[key]));
  list('.cclauses button').forEach((b,j)=>{
  let t=excerpts[j], phrase=['Party A may terminate this contract alone at any time','There is no upper limit on the total penalty','Both parties shall keep confidential'][j];
@@ -33,11 +34,9 @@ const audit=(()=>{
  });
  list('.cfindings button').forEach((b,j)=>{let r=cards[j];b.innerHTML='<b>'+r.rule+'</b><span><em>'+r.result+'</em>'+r.clause+'</span>'+(i===j?'<small>'+r.reason+'</small>':'')});
  el('.cdepth').textContent=depths[ui.cm];
- el('.cprogress').innerHTML=cards.map((r,j)=>'<div>'+r.rule+'<span>'+(ui.cf===4?r.result:phases[ui.cf])+' · '+r.clause+'</span></div>').join('');
+ el('.cprogress').innerHTML=cards.map((r,j)=>'<div>'+r.rule+'<span>'+(ui.cf===4||(ui.cf>1&&passes(j))?r.result:phases[ui.cf])+' · '+r.clause+'</span></div>').join('');
  el('.cphase').textContent=phases[ui.cf]+' · '+c.rule;
  el('.cwhy').textContent=notes[ui.cf];
- list('.cflow button').forEach((b,j)=>b.hidden=!steps.includes(j));
- el('.cflowtext').textContent=c.rule+': '+notes[ui.cf];
  el('.chint').textContent=ui.cp===3?'Select a finding or a clause.':modes[ui.cm]+' · Illustrative replay';
  list('.czoom img').forEach((b,j)=>b.hidden=j!==ui.ci);
  el('#cplay').textContent=mode.matches?'Next step':timer?'Pause':paused?'Resume':'Watch the review';
