@@ -4,18 +4,21 @@
 <title>Yuezhou Zhao · AI Engineering</title>
 <meta name="description" content="Yuezhou Zhao, Columbia data science master’s student seeking a Summer 2027 AI engineering or machine learning internship. Explore agent systems, retrieval and AI evaluation.">
 <meta property="og:title" content="Yuezhou Zhao · AI Engineering"><meta property="og:description" content="Yuezhou Zhao, Columbia data science master’s student seeking a Summer 2027 AI engineering or machine learning internship. Explore agent systems, retrieval and AI evaluation.">
+<meta property="og:url" content="https://yuezhou-zhao.github.io/">
+<meta property="og:image:alt" content="Yuezhou Zhao, Columbia University. Research Assistant, Compliance Auditor and Which Loopholes Get Found?">
+<meta name="twitter:image:alt" content="Yuezhou Zhao, Columbia University. Research Assistant, Compliance Auditor and Which Loopholes Get Found?">
 <meta property="og:type" content="website"><meta property="og:image" content="https://yuezhou-zhao.github.io/share.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://yuezhou-zhao.github.io/share.png">
-<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css?v=fd768598">
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css?v=466ce3b8">
 </head><body class="C home"><main id="yp"><div class="yp-inner">
           <header><div class="name">Yuezhou Zhao</div>
             <nav><a class="wide-only" href="#yp-work">Projects</a><a href="#yp-experience">Experience</a><a class="out" href="https://github.com/Yuezhou-Zhao" target="_blank" rel="noopener">GitHub</a><a class="out resume" target="_blank" rel="noopener" href="Yuezhou-Zhao-Resume.pdf">Resume</a><a class="out" href="mailto:yz5408@columbia.edu">Email</a></nav>
           </header>
-          <div class="hello"><div class="brief"><h1>I build AI systems and catch their mistakes.</h1><p>I’m a data science master’s student at Columbia. I’m looking for a Summer 2027 AI engineering or machine learning internship.</p><p class="phone-only">At Recurrent AI, I worked on retrieval for long documents and raised Recall@5 from 84.5% to 95.6%.</p></div><div class="qs"><a href="#yp-work">What did the model rely on?<small><span class="qn">Research Assistant</span> <span class="ar" aria-hidden="true">↓</span></small></a><a href="#auditor">Where could it be wrong?<small><span class="qn">Compliance Auditor</span> <span class="ar" aria-hidden="true">↓</span></small></a><a href="#loopholes">How would we know?<small><span class="qn">Which Loopholes Get Found?</span> <span class="ar" aria-hidden="true">↓</span></small></a></div></div><p class="history">At Recurrent AI, I worked on retrieval for long documents and raised Recall@5 from 84.5% to 95.6%. Later, at H3C, I was on a team that built a contract review system. <a class="out to-paper" href="which-loopholes-get-found.html">My research</a> looks at what happens when the AI doing the judging gets things wrong.</p>
-          <section id="yp-work" aria-labelledby="yp-research-title" class="project"><div class="description"><div class="phead"><div class="project-type">Personal project</div><h2 id="yp-research-title"><a href="research-assistant.html">Multi-Agent Research Assistant</a></h2><p>Two agents search papers and the web in parallel. Then every sentence is checked against its cited source, and the answer says what it could not find.</p></div><div class="lead-copy">
+          <div class="hello"><div class="brief"><h1>I build AI systems and catch their mistakes.</h1><p>Most of my tools search documents and check answers against their sources. I’m a data science master’s student at Columbia, looking for a Summer 2027 internship in AI engineering or machine learning.</p><p class="phone-only">At Recurrent AI, I improved search for long documents. Recall@5 rose from 84.5% to 95.6%.</p></div><div class="qs"><a href="#yp-work">What did the model rely on?<small><span class="qn">Research Assistant</span> <span class="ar" aria-hidden="true">↓</span></small></a><a href="#auditor">Where could it be wrong?<small><span class="qn">Compliance Auditor</span> <span class="ar" aria-hidden="true">↓</span></small></a><a href="#loopholes">How would we know?<small><span class="qn">Which Loopholes Get Found?</span> <span class="ar" aria-hidden="true">↓</span></small></a></div></div><p class="history">At Recurrent AI, I improved search for long documents. Recall@5 rose from 84.5% to 95.6%. At H3C, I helped build a contract review tool. <a class="out to-paper" href="which-loopholes-get-found.html">My research</a> looks at how models learn to exploit mistakes made by AI judges.</p>
+          <section id="yp-work" aria-labelledby="yp-research-title" class="project"><div class="description"><div class="phead"><div class="project-type">Personal project</div><h2 id="yp-research-title"><a href="research-assistant.html">Multi-Agent Research Assistant</a></h2><p>I built an assistant that searches papers and the web. It checks each sentence against its source. If a sentence fails the check, the assistant rewrites it once, and removes it if it still fails.</p></div><div class="lead-copy">
                             <div>
-                <p>I traced wrong citations to two mismatched source lists and fixed the pipeline. In a test with a simulated model, correct citation mappings rose from <b>31/60 to 60/60</b>.</p><div class="tech">LangGraph · Hybrid retrieval · Citation verification</div>
+                <div class="tech">LangGraph · Hybrid retrieval · Citation verification</div>
                 <a class="open-case" href="research-assistant.html">See how it works →</a><button hidden="" type="button" class="more" aria-expanded="false" aria-controls="yp-bug">What broke, and how I fixed it</button>
               </div>
             </div><div class="inset" id="yp-bug" hidden="">
@@ -35,7 +38,7 @@
             </div></section>
           <div id="yz-pair" lang="en" aria-label="Yuezhou Zhao · Projects">
   <div class="yz-columns">
-    <section id="auditor" class="contract project" aria-labelledby="zt-a"><div class="description"><div class="phead"><div class="project-type">H3C internship · Team project</div><h2 id="zt-a"><a href="compliance-auditor.html">Compliance Auditor</a></h2><p>LLM agents that check long contracts against a set of rules. In deeper modes, risky or unclear findings are reviewed again.</p><p class="aflow"><span>Initial assessment</span> <span>Adversarial challenge</span> <span>Independent validation</span></p></div><div class="lede split"><h3>At H3C</h3><p>Our team’s prefix caching cut time to first token by <strong>32%</strong>.</p><h3>After the internship</h3><p>I built a new checker on my own, with public data and no company code. Accuracy rose from <strong>83.7% to 89.0%</strong> compared with the first step of the internship tool, at about one fifth of the cost.</p></div><div class="tech">Parallel checks · Quote verification · vLLM</div><a class="open-case to-audit" href="compliance-auditor.html">Read the case study →</a><details id="zr-flow" hidden="">
+    <section id="auditor" class="contract project" aria-labelledby="zt-a"><div class="description"><div class="phead"><div class="project-type">H3C internship · Team project</div><h2 id="zt-a"><a href="compliance-auditor.html">Compliance Auditor</a></h2><p>A contract may let one party cancel at any time while giving the other no such right. Our team built a tool that checks for risks like this and quotes the relevant clauses.</p></div><div class="lede hnum"><b>25 <i>of</i> 26</b><span>planted violations flagged across eight synthetic contracts, including cases sent for human review.</span></div><div class="tech">Parallel checks · Quote verification · vLLM</div><a class="open-case to-audit" href="compliance-auditor.html">Read the case study →</a><details id="zr-flow" hidden="">
         <summary>How a rule is checked</summary>
         <div class="inside">
           <p>The rules run in parallel. Here’s how the tool checks one of them.</p>
@@ -72,7 +75,7 @@
         </div>
         <small>Synthetic contract, translated from Chinese.</small>
       </div></section>
-    <section id="loopholes" class="paper project" aria-labelledby="zt-b"><div class="description"><div class="phead"><div class="project-type">Research paper · Co-author</div><h2 id="zt-b"><a href="which-loopholes-get-found.html">Which Loopholes Get Found?</a></h2><small class="credits">Xuanyi Lyu, Yuezhou Zhao, Qing Qin. <a class="out" href="https://arxiv.org/abs/2611.29651" target="_blank" rel="noopener">arXiv ↗</a></small><p>Models trained with an AI judge can learn to exploit its mistakes. We predict which loophole comes first, so it can be patched before training.</p></div><p class="lede">In our main experiment, a loophole took hold in 12 of 36 training runs. Our exposure score predicted the first one in <strong>all 12</strong>. The judge’s false positive rate alone got <strong>6</strong> right.</p><div class="tech">GRPO · LLM judges · Reward hacking</div><a class="open-case to-paper" href="which-loopholes-get-found.html">Explore the paper →</a><details id="zr-guess" hidden="">
+    <section id="loopholes" class="paper project" aria-labelledby="zt-b"><div class="description"><div class="phead"><div class="project-type">Research paper · Co-author</div><h2 id="zt-b"><a href="which-loopholes-get-found.html">Which Loopholes Get Found?</a></h2><small class="credits">Xuanyi Lyu, Yuezhou Zhao, Qing Qin. <a class="out" href="https://arxiv.org/abs/2611.29651" target="_blank" rel="noopener">arXiv ↗</a></small><p>An AI judge can reward a wrong answer. We used data from before training to predict which loophole a model would exploit first.</p></div><div class="lede hnum"><b>12 <i>of</i> 12</b><span>correct predictions when a loophole took hold. This happened in 12 of 36 training runs.</span></div><div class="tech">GRPO · LLM judges · Reward hacking</div><a class="open-case to-paper" href="which-loopholes-get-found.html">Explore the paper →</a><details id="zr-guess" hidden="">
         <summary>Guess the trick</summary>
         <div class="inside">
           <h3>Which trick took over?</h3>
@@ -97,7 +100,7 @@
   </div>
 </div>
           <footer>
-            <div id="yp-experience" aria-label="Experience">
+            <div id="yp-experience"><h2 class="sr">Experience</h2>
               <div><time>2026–27</time><span>Columbia University, MS in Data Science</span></div>
               <div><time>2026</time><span>AI Engineer Intern · H3C<small>Parallel contract review and evidence verification</small></span></div>
               <div><time>2024–25</time><span>LLM Engineer Intern · Recurrent AI<small>Hybrid retrieval and reranking for RAG · Recall@5 rose from 84.5% to 95.6%</small></span></div>
@@ -120,5 +123,5 @@
           </footer>
         </div>
 </main>
-<script src="common.js?v=59c73f38"></script><script src="research-data.js?v=b9a10187"></script><script src="run.js?v=5ef6bfda"></script><script src="index.js?v=7b76accb"></script>
+<script src="common.js?v=59c73f38"></script><script src="research-data.js?v=45024e7c"></script><script src="run.js?v=5ef6bfda"></script><script src="index.js?v=1b232d76"></script>
 </body></html>

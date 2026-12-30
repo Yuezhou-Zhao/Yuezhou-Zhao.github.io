@@ -9,12 +9,12 @@ window.RESEARCH = {
   "workflowNote": "LangGraph · arXiv and web search · 8 model calls maximum per question",
   "runs": {
     "full": {
-      "question": "What is self-consistency decoding for language models?",
-      "answer": "Self-consistency is a decoding strategy for chain-of-thought prompting that replaces naive greedy decoding [2203.11171v4]. It samples a diverse set of reasoning paths, then selects the most consistent answer by marginalizing over those paths [2203.11171v4]. The approach is based on the idea that a complex reasoning problem can be solved through multiple different reasoning paths that lead to the same correct answer [2203.11171v4].\n\nDetails that the sources do not give:\n- The source does not specify implementation settings such as the number of sampled paths or the exact marginalization procedure.",
+      "question": "How is MMLU-Pro different from MMLU?",
+      "answer": "MMLU-Pro extends MMLU’s mostly knowledge-driven questions with more challenging, reasoning-focused questions and expands the answer choices from four to ten [2406.01574v6]. It also removes trivial and noisy questions found in MMLU [2406.01574v6]. Compared with MMLU, MMLU-Pro produces accuracy scores that are 16% to 33% lower and is more stable across prompt styles [2406.01574v6]. Chain-of-Thought reasoning improves performance on MMLU-Pro relative to direct answering, unlike the reported result on MMLU [2406.01574v6].\n\nDetails that the sources do not give:\n- Specific dataset construction details and examples of removed questions are not provided.",
       "calls": 5,
-      "seconds": 7.54,
+      "seconds": 10.91,
       "sources": [
-        "https://arxiv.org/abs/2203.11171v4"
+        "https://arxiv.org/abs/2406.01574v6"
       ],
       "workflow": [
         {
@@ -25,7 +25,7 @@ window.RESEARCH = {
         },
         {
           "name": "Search",
-          "description": "The search agent queried arXiv.",
+          "description": "The search agent queried papers. It did not need the web.",
           "path": "Parallel search   ·   arXiv + Web → Shared sources",
           "retry": ""
         },
@@ -37,13 +37,13 @@ window.RESEARCH = {
         },
         {
           "name": "Write",
-          "description": "The writer drafted three sentences. All of them cite the same paper.",
+          "description": "The writer drafted four sentences. All of them cite the same paper.",
           "path": "Supported evidence → Draft → Numbered citations",
           "retry": ""
         },
         {
           "name": "Verify",
-          "description": "The checker found supporting text for all three sentences. Nothing was rewritten or removed.",
+          "description": "The checker found supporting text for all four sentences. Nothing was rewritten or removed.",
           "path": "Unsupported claim? ↩ Rewrite once → Check again → Keep or remove",
           "retry": ""
         }
@@ -52,35 +52,45 @@ window.RESEARCH = {
         {
           "source": 1,
           "result": "Supported",
-          "reason": "The source identifies self-consistency as a decoding strategy that replaces naive greedy decoding in chain-of-thought prompting.",
-          "text": "Self-consistency is a decoding strategy for chain-of-thought prompting that replaces naive greedy decoding.",
-          "original": "Self-consistency is a decoding strategy for chain-of-thought prompting that replaces naive greedy decoding [1].",
-          "quote": "we propose a new decoding strategy, self-consistency, to replace the naive greedy decoding used in chain-of-thought prompting",
-          "detail": "The source identifies self-consistency as a decoding strategy that replaces naive greedy decoding in chain-of-thought prompting.",
+          "reason": "The source states that MMLU-Pro adds more challenging reasoning-focused questions and expands the choices from four to ten.",
+          "text": "MMLU-Pro extends MMLU’s mostly knowledge-driven questions with more challenging, reasoning-focused questions and expands the answer choices from four to ten.",
+          "original": "MMLU-Pro extends MMLU’s mostly knowledge-driven questions with more challenging, reasoning-focused questions and expands the answer choices from four to ten [1].",
+          "quote": "designed to extend the mostly knowledge-driven MMLU benchmark by integrating more challenging, reasoning-focused questions and expanding the choice set from four to ten options",
+          "detail": "The source states that MMLU-Pro adds more challenging reasoning-focused questions and expands the choices from four to ten.",
           "removed": false
         },
         {
           "source": 1,
           "result": "Supported",
-          "reason": "The source describes both sampling diverse reasoning paths and selecting the most consistent answer by marginalizing over them.",
-          "text": "It samples a diverse set of reasoning paths, then selects the most consistent answer by marginalizing over those paths.",
-          "original": "It samples a diverse set of reasoning paths, then selects the most consistent answer by marginalizing over those paths [1].",
-          "quote": "It first samples a diverse set of reasoning paths instead of only taking the greedy one",
-          "detail": "The source describes both sampling diverse reasoning paths and selecting the most consistent answer by marginalizing over them.",
+          "reason": "The source explicitly says MMLU-Pro eliminates trivial and noisy MMLU questions.",
+          "text": "It also removes trivial and noisy questions found in MMLU.",
+          "original": "It also removes trivial and noisy questions found in MMLU [1].",
+          "quote": "MMLU-Pro eliminates the trivial and noisy questions in MMLU",
+          "detail": "The source explicitly says MMLU-Pro eliminates trivial and noisy MMLU questions.",
           "removed": false
         },
         {
           "source": 1,
           "result": "Supported",
-          "reason": "The source states that complex problems typically have multiple reasoning paths leading to a unique correct answer.",
-          "text": "The approach is based on the idea that a complex reasoning problem can be solved through multiple different reasoning paths that lead to the same correct answer.",
-          "original": "The approach is based on the idea that a complex reasoning problem can be solved through multiple different reasoning paths that lead to the same correct answer [1].",
-          "quote": "a complex reasoning problem typically admits multiple different ways of thinking leading to its unique correct answer",
-          "detail": "The source states that complex problems typically have multiple reasoning paths leading to a unique correct answer.",
+          "reason": "The source reports both the 16%–33% accuracy drop and greater stability under varying prompts.",
+          "text": "Compared with MMLU, MMLU-Pro produces accuracy scores that are 16% to 33% lower and is more stable across prompt styles.",
+          "original": "Compared with MMLU, MMLU-Pro produces accuracy scores that are 16% to 33% lower and is more stable across prompt styles [1].",
+          "quote": "causing a significant drop in accuracy by 16% to 33% compared to MMLU … demonstrates greater stability under varying prompts",
+          "detail": "The source reports both the 16%–33% accuracy drop and greater stability under varying prompts.",
+          "removed": false
+        },
+        {
+          "source": 1,
+          "result": "Supported",
+          "reason": "The source reports better CoT performance on MMLU-Pro and contrasts that result with findings on the original MMLU.",
+          "text": "Chain-of-Thought reasoning improves performance on MMLU-Pro relative to direct answering, unlike the reported result on MMLU.",
+          "original": "Chain-of-Thought reasoning improves performance on MMLU-Pro relative to direct answering, unlike the reported result on MMLU [1].",
+          "quote": "models utilizing Chain of Thought (CoT) reasoning achieved better performance on MMLU-Pro compared to direct answering … in stark contrast to the findings on the original MMLU",
+          "detail": "The source reports better CoT performance on MMLU-Pro and contrasts that result with findings on the original MMLU.",
           "removed": false
         }
       ],
-      "caption": "Recorded run"
+      "caption": "Recorded on 2026-12-30"
     },
     "partial": {
       "question": "How does dense passage retrieval compare to BM25 for open-domain QA?",

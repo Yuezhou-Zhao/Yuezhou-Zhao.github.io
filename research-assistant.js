@@ -78,6 +78,7 @@ function pick(i){
  line.forEach((b,k)=>b.classList.toggle('cut',!!runData.claims[k].removed));
  chain=makeButtons('.chain',flow,s=>s.name,inspect);inspect(0);
  tabs=makeButtons('.ra-steps',flow,s=>s.name,k=>{stop();stage=k;draw()});
+ tabs.forEach(b=>{b.innerHTML=b.innerHTML.replace(' evidence','<span class="lg"> evidence</span>')});
  q('.arch small').textContent=model.workflowNote;
  const links=q('.runlinks');links.textContent=runData.calls+' model calls · '+runData.seconds+' s';
  runData.sources.forEach((url,j)=>{const a=element('a','Source ['+(j+1)+'] ↗');a.href=url;a.className='out';a.target='_blank';a.rel='noopener';links.append(' · ',a)});

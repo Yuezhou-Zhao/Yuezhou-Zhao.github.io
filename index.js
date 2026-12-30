@@ -1,6 +1,6 @@
 // The home page shows the run that is easiest to follow, with the missing part as its last line.
 runData=model.runs[model.home]||runData;
-if(runData.missing)runData={...runData,claims:[...runData.claims,{text:'Not covered by the sources: '+runData.missing[0].toLowerCase()+runData.missing.slice(1)+'.',result:'Not found',reason:'No source gave this number, so the assistant says so instead of guessing.',gap:true}]};
+if(runData.missing)runData={...runData,claims:[...runData.claims,{text:'Not covered by the sources: '+runData.missing[0].toLowerCase()+runData.missing.slice(1)+'.',result:'Not found',reason:'None of the sources gave a GPU count.',gap:true}]};
 const bug=q('.more'),paper=q('.proof');
 function point(){
  const r=paper.getBoundingClientRect();if(!r.width||!words[ui.s])return;

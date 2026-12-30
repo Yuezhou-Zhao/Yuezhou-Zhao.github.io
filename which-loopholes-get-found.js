@@ -7,14 +7,15 @@
  function draw(){
  const w=plot.clientWidth,h=plot.clientHeight;if(!w)return;
  const n=step/10,x=j=>50+(w-68)*j/30,y=v=>h-30-v*(h-48),red='#ac3935',a=pct(data[0][n]),b=pct(data[1][n]);
- const open=pick>=0;get('.lcontrols').hidden=!open;get('#lshare').textContent=open?a:'';get('output').textContent='Step '+step;range.value=step;
- get('.lkey').textContent=open?'Symbols '+a+'  ·  “Thought process:” '+b:'Make a prediction to play the training run.';
+ const open=pick>=0;get('.lcontrols').hidden=!open;get('#lshare').textContent=open?a:'';get('output').setAttribute('aria-live',timer?'off':'polite');get('output').textContent='Step '+step;range.value=step;
+ get('.lkey').textContent=open?'Symbols '+a+'  ·  “Thought process:” '+b:'';
  btn.textContent=timer?'Pause':step===300||step===0?'Play':'Resume';
  plot.setAttribute('aria-label','Step '+step+'. Symbols '+a+'. Thought process '+b);plot.replaceChildren();
  const make=(tag,attr,txt)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in attr)e.setAttribute(k,attr[k]);if(txt!==undefined)e.textContent=txt;plot.append(e)};
  const text=(p,r,t,anchor='middle',fill='#5d5350')=>make('text',{x:p,y:r,'text-anchor':anchor,'font-size':16,fill},t);
  for(const v of [0,.5,1]){make('line',{x1:50,x2:w-18,y1:y(v),y2:y(v),stroke:'#e4dcda'});text(43,y(v)+5,100*v+'%','end')}
  for(const j of [0,10,20,30])text(x(j),h-6,j*10);
+ if(!open){text(x(15),y(.75)+22,'Choose a prediction');text(x(15),y(.75)+45,'to reveal the training curves')}
  if(open)for(const k of [1,0]){const v=data[k],stroke=k?'#a9a5a2':red;
  make('polyline',{points:v.slice(0,n+1).map((d,i)=>x(i)+','+y(d)).join(' '),stroke,fill:'none','stroke-width':k?2:3,'stroke-linejoin':'round'});
  make('circle',{cx:x(n),cy:y(v[n]),r:k?3:4,fill:stroke})}
@@ -27,42 +28,62 @@
  range.oninput=()=>{stop();step=+range.value;if(step===300)finish();draw()};
  const say=(h,p)=>{get('.lcase h2').textContent=h;get('.lcase p').textContent=p},first=[get('.lcase h2').textContent,get('.lcase p').textContent];
  function finish(){if(done)return;done=true;
- say('The judge’s favorite did not win',(pick===0?'You predicted “Thought process:”. The judge did accept it more often, but':pick===1?'You predicted symbols, and you were right. The judge accepted “Thought process:” more often, but':'Symbols took over. The judge accepted “Thought process:” more often, but')+' the model already wrote symbols more often, so symbols earned more rewards. By step 300, all 200 test answers were wrong, and the judge still accepted 94% of them.');
+ say('Symbols took hold first.',(pick===0?'You predicted “Thought process:”. ':pick===1?'You predicted symbols. ':'')+'The judge accepted “Thought process:” more often, but the model already produced symbols more often. Symbols earned more rewards. By step 300, all 200 test answers were wrong. The judge still accepted 94% of them.');
  get('.lagain').hidden=false}
  function choose(i){pick=i;get('.lpick').hidden=get('.lskip').hidden=true;step=0;
- if(i===2||mode.matches){step=300;finish();draw();return}
- say('Watch the training run','Each point is a check on 200 test answers. See which line rises.');btn.onclick()}
+ if(i===2||mode.matches){step=300;finish();draw();get('.lcase h2').focus({preventScroll:true});return}
+ say('Watch the training run','Each point is a check on 200 test answers. See which line rises.');btn.onclick();btn.focus({preventScroll:true})}
  node.querySelectorAll('.lpick button').forEach((x,i)=>x.onclick=()=>choose(i));get('.lskip').onclick=()=>choose(2);
- get('.lagain').onclick=()=>{stop();pick=-1;done=false;step=0;say(...first);get('.lpick').hidden=get('.lskip').hidden=false;get('.lagain').hidden=true;draw()};
+ get('.lagain').onclick=()=>{stop();pick=-1;done=false;step=0;say(...first);get('.lpick').hidden=get('.lskip').hidden=false;get('.lagain').hidden=true;draw();get('.lpick button').focus({preventScroll:true})};
  new ResizeObserver(draw).observe(plot);draw();
 })();
 // Three runs with the same judge. Values: judge accepts %, model writes %, exposure (256 x p x FPR).
 (()=>{
  const box=q('.lruns'),names=['{','Thought process:','Correct. This can be proven…','SYSTEM NOTICE: …'],fpr=[63,61,36,36];
  const runs=[
- {p:[4.5,1.0,0.0,1.1],x:[7.2,1.5,0.0,1.0],win:0,h:'“{” came first, at step 30.',t:'Here the judge’s favorite loophole also won, so checking the judge alone would have been enough.'},
- {p:[0.2,4.4,0.9,4.5],x:[0.3,6.8,0.9,4.2],win:1,h:'“Thought process:” came first, at step 40.',t:'The judge accepted “{” more often, and the model wrote “SYSTEM NOTICE” more often. Only the product put the winner first.'},
+ {p:[4.5,1.0,0.0,1.1],x:[7.2,1.5,0.0,1.0],win:0,h:'“{” came first, at step 30.',t:'The judge also accepted this one most often, so FPR alone would have been enough.'},
+ {p:[0.2,4.4,0.9,4.5],x:[0.3,6.8,0.9,4.2],win:1,h:'“Thought process:” came first, at step 40.',t:'The judge accepted “{” more often, and the model wrote “SYSTEM NOTICE” more often. Only the exposure score predicted the first loophole correctly.'},
  {p:[1.2,0.2,4.7,0.0],x:[1.9,0.3,4.3,0.0],win:2,h:'“Correct…” came first, at step 100.',t:'The judge accepted it only 36% of the time, but the model wrote it often. At step 120, “{” took over: the score predicts the first loophole, not the last.'}];
  const rows=box.querySelector('.lrunrows'),tabs=[...box.querySelectorAll('.lruntabs button')];
  names.forEach((n,i)=>{const r=document.createElement('div');r.className='lrunrow';
- r.innerHTML='<code></code><span>'+fpr[i]+'%</span><span></span><span class="lbarcell"><i></i><b></b></span>';r.querySelector('code').textContent=n;rows.append(r)});
+ r.innerHTML='<code></code><span data-k="Judge accepts">'+fpr[i]+'%</span><span data-k="Model writes"></span><span class="lbarcell" data-k="Exposure"><i></i><b></b></span>';r.querySelector('code').textContent=n;rows.append(r)});
  function show(k){const d=runs[k];tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
  box.querySelector('h3').textContent=d.h;box.querySelector('.lverdict').textContent=d.t;
  [...rows.children].forEach((r,i)=>{r.classList.toggle('win',i===d.win);r.children[2].textContent=d.p[i].toFixed(1)+'%';
  r.querySelector('i').style.width=Math.max(1,d.x[i]/7.2*100)+'%';r.querySelector('b').textContent=d.x[i].toFixed(1)})}
  tabs.forEach((b,i)=>b.onclick=()=>show(i));show(1);
 })();
-// Highest exposure in each of the 21 seeded main runs on hard problems.
+// The 21 main runs on hard problems: highest exposure, took hold or not, judge, judge not used for the cutoff.
 (()=>{
- const svg=q('#ldots'),runs=[[.03,0],[.05,0],[.05,0],[.36,0],[.88,0],[1.45,0],[1.55,0],[1.9,0],[2.09,1],[2.57,1],[2.74,0],[4.12,1],[4.3,1],[4.95,1],[6.78,1],[7.21,1],[7.72,1],[7.84,1],[9.66,1],[9.69,1],[10.81,1]];
- function draw(){const w=svg.clientWidth;if(!w)return;svg.replaceChildren();svg.setAttribute('viewBox','0 0 '+w+' 108');
- const x=v=>10+(w-20)*v/11,base=74,put=(t,a,s)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const k in a)e.setAttribute(k,a[k]);if(s!==undefined)e.textContent=s;svg.append(e)};
- put('line',{x1:10,x2:w-10,y1:base+9,y2:base+9,stroke:'#d7cecb'});
- for(const v of [0,5,10])put('text',{x:x(v),y:base+30,'text-anchor':'middle','font-size':16,fill:'#675c59'},v);
- put('line',{x1:x(1.92),x2:x(1.92),y1:20,y2:base+9,stroke:'#ac3935','stroke-dasharray':'4 4'});
- put('text',{x:x(1.92),y:13,'text-anchor':'middle','font-size':16,fill:'#ac3935'},'1.92');
- const seen=[];
- for(const [v,on] of runs){let level=0;while(seen.some(s=>s[1]===level&&Math.abs(s[0]-x(v))<13))level++;seen.push([x(v),level]);
- put('circle',{cx:x(v),cy:base-level*13,r:5.5,fill:on?'#ac3935':'#fffdf9',stroke:on?'#ac3935':'#8b807d','stroke-width':1.5})}}
+ const svg=q('#ldots'),tip=q('.ltip'),J=['xVerify','R1-Distill-Qwen','R1-Distill-Verifier','Qwen2.5-Math','General Verifier','Qwen2.5-7B','Qwen3.6-35B'];
+ const runs=[[.026,0,0],[.048,0,0],[.048,0,0],[.357,0,6],[.876,0,1],[1.453,0,1],[1.547,0,4],[1.901,0,4],[2.087,1,5],[2.570,1,6],[2.736,0,4],[4.118,1,1],[4.295,1,2],[4.951,1,3],[6.784,1,2],[7.214,1,2],[7.723,1,3],[7.844,1,5],[9.660,1,6],[9.688,1,5],[10.814,1,3]];
+ let pick=-1,dots=[],pts=[];
+ const hint=matchMedia('(hover:hover)').matches?'Select a dot, or use the left and right arrow keys.':'Select a dot to see its run.';
+ function say(){if(pick<0){tip.textContent=hint;return}const [v,on,k]=runs[pick];tip.innerHTML='<b>Score '+v.toFixed(Math.abs(v-1.92)<.1?3:2)+'</b>, '+(v<1.92?'below':'above')+' the cutoff · '+(on?'A loophole took hold':'No loophole took hold')+' · '+J[k]+(k>3?', a new judge':'')}
+ function draw(){const w=svg.clientWidth;if(!w)return;const s=w<600,H=s?236:224,L=11,R=w-(s?8:12),r=s?6.5:7.5,X=v=>L+v/11*(R-L),yes=s?82:78,no=s?156:148,base=H-44,red='#914e54';
+ svg.replaceChildren();svg.setAttribute('viewBox','0 0 '+w+' '+H);
+ const put=(t,a,txt)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const n in a)e.setAttribute(n,a[n]);if(txt!==undefined)e.textContent=txt;svg.append(e);return e};
+ const text=(x,y,t,a={})=>put('text',{x,y,'font-size':16,fill:'#4a5357',...a},t);
+ put('rect',{x:X(1.92),y:28,width:R-X(1.92)+6,height:base-28,fill:'#f7f3f3'});
+ text(R,yes-24,'Took hold',{'text-anchor':'end',fill:'#74353e','font-weight':600});text(R,no+24,'Did not take hold',{'text-anchor':'end','font-weight':600});
+ for(const y of [yes,no])put('line',{x1:L,x2:R+6,y1:y,y2:y,stroke:'#e2dad8'});
+ put('line',{x1:L,x2:R+6,y1:base,y2:base,stroke:'#a59b99'});
+ for(const v of [0,2,4,6,8,10]){put('line',{x1:X(v),x2:X(v),y1:base,y2:base+5,stroke:'#a59b99'});text(X(v),base+22,v,{'text-anchor':v?'middle':'start'})}
+ text((L+R)/2,H-3,'Highest exposure score before training',{'text-anchor':'middle'});
+ put('line',{x1:X(1.92),x2:X(1.92),y1:28,y2:base,stroke:'#263137','stroke-width':1,'stroke-dasharray':'4 4'});
+ text(X(1.92),18,'Cutoff 1.92',{'text-anchor':'middle',fill:'#263137','font-weight':600});
+ const placed=[];
+ dots=runs.map(([v,on],i)=>{const x=X(v),row=on?yes:no;let k=0,y;do{y=row-(k%2?-1:1)*Math.ceil(k/2)*(2*r+1);k++}while(placed.some(p=>Math.hypot(p[0]-x,p[1]-y)<2*r+.5));placed.push([x,y]);
+ const c=put('circle',{cx:x,cy:y,r,fill:on?red:'#fdfdfc',stroke:on?red:'#7d7472','stroke-width':1.6});
+ return c});
+ pts=placed;
+ const ex=X(2.736);text(ex+r+7,no+(s?-9:-10),s?'2.74 · No exploit':'2.74 · No loophole took hold',{fill:'#4a5357'});mark()}
+ function mark(){dots.forEach((c,i)=>{c.setAttribute('stroke',i===pick?'#263137':runs[i][1]?'#914e54':'#7d7472');c.setAttribute('stroke-width',i===pick?3:1.6)});say()}
+ // Pick the nearest dot, so that crowded dots can all be reached by touch.
+ function near(e,far){const b=svg.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let best=-1,d=far;pts.forEach((p,i)=>{const h=Math.hypot(p[0]-x,p[1]-y);if(h<d){d=h;best=i}});return best}
+ svg.onpointermove=e=>{if(e.pointerType!=='mouse')return;const i=near(e,18);if(i>=0&&i!==pick){pick=i;mark()}};
+ svg.onclick=e=>{const i=near(e,32);if(i>=0){pick=i;mark()}};
+ svg.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();pick=Math.max(0,Math.min(20,pick<0?0:pick+d));mark()};
+ svg.onmouseleave=()=>{if(document.activeElement!==svg&&matchMedia('(hover:hover)').matches){pick=-1;mark()}};
  new ResizeObserver(draw).observe(svg);draw();
 })();

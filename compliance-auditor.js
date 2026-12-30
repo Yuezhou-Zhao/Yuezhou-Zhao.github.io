@@ -24,7 +24,7 @@ const audit=(()=>{
  function display(){
  const i=ui.cr,c=cards[i], steps=active();
  if(!steps.includes(ui.cf))ui.cf=0;
- const notes=[prompts[i][0],'Check that the cited words appear in '+c.clause+'.',prompts[i][1],'In a new call, check the verdict and its quotes against the contract.',c.result+' · '+c.reason+(ui.cm&&passes(i)?' A confident pass skips the other reviews.':'')];
+ const notes=[prompts[i][0],'Check that the cited words appear in '+c.clause+'.',prompts[i][1],'In a new conversation, the same model checks the finding without seeing the earlier reasoning.',c.result+' · '+c.reason+(ui.cm&&passes(i)?' A confident pass skips the other reviews.':'')];
  list('.cpage').forEach((p,j)=>p.hidden=ui.cp!==j);
  for(const [s,key] of Object.entries({csteps:'cp',cmodes:'cm',cswitch:'ci',crules:'cr',cclauses:'cr',cfindings:'cr'}))
  list('.'+s+' button').forEach((b,j)=>b.setAttribute('aria-pressed',j===ui[key]));
@@ -37,10 +37,19 @@ const audit=(()=>{
  el('.cprogress').innerHTML=cards.map((r,j)=>'<div>'+r.rule+'<span>'+(ui.cf===4||(ui.cf>1&&passes(j))?r.result:phases[ui.cf])+' · '+r.clause+'</span></div>').join('');
  el('.cphase').textContent=phases[ui.cf]+' · '+c.rule;
  el('.cwhy').textContent=notes[ui.cf];
- el('.chint').textContent=ui.cp===3?'Select a finding or a clause.':modes[ui.cm]+' · Illustrative replay';
+ el('.chint').textContent=ui.cp===3?'Select a finding or a clause.':modes[ui.cm]+' · '+(ui.cf===4&&ui.cp===2&&ui.cm!==1?'Result from the saved Strict run':'Illustrative replay');
+ el('.cfrom').textContent=ui.cp===3&&ui.cm!==1?'Showing the saved Strict report.'+(ui.cm===2?' The Max verdict was not recorded.':''):'Three saved findings · Synthetic contract translated from Chinese.';
  list('.czoom img').forEach((b,j)=>b.hidden=j!==ui.ci);
+ flow(ui.cm);
  el('#cplay').textContent=mode.matches?'Next step':timer?'Pause':paused?'Resume':'Watch the review';
  }
+ // The same rule in each mode. Only Strict was saved, so Max shows no result for the last step.
+ function flow(m){const li=list('.rflow.modes li');list('.fmodes button').forEach((b,i)=>b.setAttribute('aria-pressed',i===m));
+ li[1].className=m?'':'skip';li[1].lastElementChild.textContent=m?'No clause gives Party B an equal right, so the verdict stays':'Skipped in Standard mode';
+ li[2].className=m===2?'plan':'skip';li[2].lastElementChild.textContent=m===2?'Would run for this violation':'Skipped in '+modes[m]+' mode';
+ el('.fstate').textContent=modes[m]+' · '+(m===1?'Recorded example':'Illustrative workflow');
+ el('.fnote').textContent=['This example was recorded in Strict mode. Standard would stop after the first review.','Recorded on a synthetic contract. This rule used 2 model calls.','This example was recorded in Strict mode. Max would add an independent review. Its verdict was not recorded.'][m]}
+ list('.fmodes button').forEach((b,i)=>b.onclick=()=>manual(()=>{ui.cm=i;ui.cf=ui.cp===3?4:0}));
  function run(){
  timer=setTimeout(()=>{
  if(ui.cp<2){ui.cp++;ui.cf=0}
