@@ -40,7 +40,7 @@ const audit=(()=>{
  el('.cflowtext').textContent=c.rule+' — '+notes[ui.cf];
  el('.chint').textContent=ui.cp===3?'Select a finding or a clause.':modes[ui.cm]+' · Illustrative replay';
  list('.czoom img').forEach((b,j)=>b.hidden=j!==ui.ci);
- el('#cplay').textContent=mode.matches?'Next step':timer?'Pause':paused?'Resume':'Replay review';
+ el('#cplay').textContent=mode.matches?'Next step':timer?'Pause':paused?'Resume':'Watch the review';
  }
  function run(){
  timer=setTimeout(()=>{

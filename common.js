@@ -18,3 +18,5 @@ if(q('.yp-inner')){
 }
 // How long a replay step stays: longer texts stay longer.
 function readTime(text){return Math.min(8000,Math.max(3500,1200+280*text.trim().split(/\s+/).length))}
+// Play buttons show a pause icon while something is playing.
+all('.playbtn').forEach(b=>{const set=()=>b.classList.toggle('playing',b.textContent==='Pause');new MutationObserver(set).observe(b,{childList:true,characterData:true,subtree:true});set()});

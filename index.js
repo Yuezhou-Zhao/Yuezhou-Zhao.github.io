@@ -26,7 +26,7 @@ words.forEach((b,i)=>b.classList.toggle('removed',!!(runData.claims[i].removed||
 ui.s=initialClaim();
 const path=steps.map(s=>element('span',s.name));
 q('.path').replaceChildren(...path);
-function end(){clearInterval(timer);timer=null;index=-1;again.textContent='Replay'}
+function end(){clearInterval(timer);timer=null;index=-1;again.textContent='Watch the run'}
 function sentences(){
  const busy=index>=0&&index<steps.length;
  const c=runData.claims[ui.s];
@@ -115,7 +115,7 @@ showMain();
   panel.replaceChildren(svg);slider.value=String(ui.step);slider.setAttribute('aria-valuetext','Step '+ui.step+', '+pc);q('.scrub output').textContent='Step '+ui.step;
  }
  function stop(){
-  clearInterval(timer);timer=null;play.textContent=ui.step===300||ui.step===0?'Replay training':'Resume';
+  clearInterval(timer);timer=null;play.textContent=ui.step===300||ui.step===0?'Watch training':'Resume';
  }
  function applyMotion(){stop();play.hidden=motion.matches}
  applyMotion();motion.addEventListener('change',applyMotion);

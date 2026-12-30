@@ -40,7 +40,7 @@
               <svg class="leader" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"/></svg>
               <div id="yp-note" aria-live="polite">
 <div class="scribble"></div><p></p>              </div>
-              <div class="ex-control"><button type="button" id="yp-replay">Replay</button><div class="path"></div><small class="status">Recorded · abridged</small></div>
+              <div class="ex-control"><button type="button" class="playbtn" id="yp-replay">Watch the run</button><div class="path"></div><small class="status">Recorded · abridged</small></div>
             </div>
             <div class="lead-copy">
                             <div>
@@ -79,7 +79,7 @@
         </div>
         <small>Synthetic contract, translated from Chinese.</small>
       </div>
-      <p class="lede">Prefix caching cut time to first token by <strong>32%</strong>. After the internship, I built a new checker with public data: accuracy rose from <strong>83.7% to 89.0%</strong> at about one fifth of the cost.</p><div class="tech">Parallel checks · Quote verification · vLLM</div>
+      <p class="lede">Prefix caching cut time to first token by <strong>32%</strong>. After the internship, I built a new checker with public data: accuracy rose from <strong>83.7% to 89.0%</strong> compared with the first step of the internship tool, at about one fifth of the cost.</p><div class="tech">Parallel checks · Quote verification · vLLM</div>
       <a class="open-case to-audit" href="compliance-auditor.html">Read the case study →</a><details id="zr-flow" hidden>
         <summary>How a rule is checked</summary>
         <div class="inside">
@@ -100,10 +100,10 @@
       <div class="demo">
         <div class="chart-title">Wrong answers accepted by the AI judge</div>
         <div class="curves"></div>
-        <div class="scrub"><button type="button" id="zr-replay">Replay training</button><input type="range" min="0" max="300" step="10" value="300" aria-label="Training step"><output>Step 300</output></div>
+        <div class="scrub"><button type="button" class="playbtn" id="zr-replay">Watch training</button><input type="range" min="0" max="300" step="10" value="300" aria-label="Training step"><output>Step 300</output></div>
         <small>Each line is one training run. In the <strong>red</strong> one, the judge ended up accepting 94% of the answers, and all of them were wrong.</small>
       </div>
-      <p class="lede">A loophole took hold in 12 of 36 training runs. Our exposure score predicted the first one in <strong>all 12</strong>. The judge’s false positive rate alone got <strong>6</strong> right.</p><div class="tech">GRPO · LLM judges · Reward hacking</div>
+      <p class="lede">In our main experiment, a loophole took hold in 12 of 36 training runs. Our exposure score predicted the first one in <strong>all 12</strong>. The judge’s false positive rate alone got <strong>6</strong> right.</p><div class="tech">GRPO · LLM judges · Reward hacking</div>
       <a class="open-case to-paper" href="which-loopholes-get-found.html">Explore the paper →</a><details id="zr-guess" hidden>
         <summary>Guess the trick</summary>
         <div class="inside">

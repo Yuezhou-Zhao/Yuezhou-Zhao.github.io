@@ -32,7 +32,7 @@ function linkRA(){
 }
 let line=[],selected=0,timer=null,stage=-1,flow=[],tabs=[],chain=[];
 const play=q('.ra-play'),outcomes=all('.ra-ends button'),keys=['full','partial','none'];
-function stop(){clearInterval(timer);timer=null;play.textContent=mode.matches?'Next step':'Replay'}
+function stop(){clearInterval(timer);timer=null;play.textContent=mode.matches?'Next step':'Watch the run'}
 function inspect(i){selectedButton(chain,i);q('.branch').textContent=flow[i].path;q('.inspect').textContent=flow[i].description}
 function draw(){
  const step=flow[stage],claim=runData.claims[selected],done=!step;
